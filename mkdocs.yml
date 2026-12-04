@@ -1,0 +1,132 @@
+site_name: "BOM ERP"
+site_description: "Proyecto integrador del ciclo 4 con ADS + BD2 + LP2."
+site_url: "https://upeu271.github.io/271ciclo4-corp-bomerp/"
+repo_url: "https://github.com/upeu271/271ciclo4-corp-bomerp"
+docs_dir: docs
+
+nav:
+  - Inicio: index.md
+  - Guía del Proyecto Integrador:
+      - Alineamiento: proyecto-integrador/index.md
+      - Brief técnico: proyecto-integrador/brief.md
+      - "1. {{NOMBRE_CORTE_1}}":
+          - Producto integrado U1: proyecto-integrador/u1/index.md
+          - ADS Producto U1: proyecto-integrador/u1/ads-producto.md
+          - ADS Matriz de competencias U1: proyecto-integrador/u1/ads-matriz-competencias.md
+          - BD2 Producto U1: proyecto-integrador/u1/bd2-producto.md
+          - BD2 Matriz de competencias U1: proyecto-integrador/u1/bd2-matriz-competencias.md
+          - LP2 Producto U1: proyecto-integrador/u1/lp2-producto.md
+          - LP2 Matriz de competencias U1: proyecto-integrador/u1/lp2-matriz-competencias.md
+      - "2. {{NOMBRE_CORTE_2}}":
+          - Producto integrado U2: proyecto-integrador/u2/index.md
+          - ADS Producto U2: proyecto-integrador/u2/ads-producto.md
+          - BD2 Producto U2: proyecto-integrador/u2/bd2-producto.md
+          - LP2 Producto U2: proyecto-integrador/u2/lp2-producto.md
+      - "3. {{NOMBRE_CORTE_3}}":
+          - Producto integrado U3: proyecto-integrador/u3/index.md
+          - ADS Producto U3: proyecto-integrador/u3/ads-producto.md
+          - BD2 Producto U3: proyecto-integrador/u3/bd2-producto.md
+          - LP2 Producto U3: proyecto-integrador/u3/lp2-producto.md
+          - Checklist final: proyecto-integrador/u3/checklist-final.md
+          - Guía de sustentación: proyecto-integrador/u3/guia-sustentacion.md
+  - ADS:
+      - Inicio: ads/index.md
+      - Silabos:
+          - Silabo 2026-2: ads/silabo_ads_2026_2.md
+          # Descomentar cuando termine la revisión (y quitar la línea del .gitignore):
+          # - Silabo 2027-1: ads/silabo_ads_2027_1.md
+      - "I. {{NOMBRE_UNIDAD_1}}":
+          - "S1 - {{TEMA_S1}}": ads/sesiones/S01_Tema.md
+          - "S2 - {{TEMA_S2}}": ads/sesiones/S02_Tema.md
+          - "S3 - {{TEMA_S3}}": ads/sesiones/S03_Tema.md
+          - "S4 - {{TEMA_S4}}": ads/sesiones/S04_Tema.md
+          - "S5 - Evaluación de la Unidad I": ads/sesiones/S05_Evaluacion_Unidad_1.md
+      - "II. {{NOMBRE_UNIDAD_2}}":
+          - "S6 - {{TEMA_S6}}": ads/sesiones/S06_Tema.md
+          - "S7 - {{TEMA_S7}}": ads/sesiones/S07_Tema.md
+          - "S8 - {{TEMA_S8}}": ads/sesiones/S08_Tema.md
+          - "S9 - {{TEMA_S9}}": ads/sesiones/S09_Tema.md
+          - "S10 - {{TEMA_S10}}": ads/sesiones/S10_Tema.md
+          - "S11 - {{TEMA_S11}}": ads/sesiones/S11_Tema.md
+          - "S12 - Evaluación de la Unidad II": ads/sesiones/S12_Evaluacion_Unidad_2.md
+      - "III. {{NOMBRE_UNIDAD_3}}":
+          - "S13 - {{TEMA_S13}}": ads/sesiones/S13_Tema.md
+          - "S14 - {{TEMA_S14}}": ads/sesiones/S14_Tema.md
+          - "S15 - Evaluación de la Unidad III": ads/sesiones/S15_Evaluacion_Unidad_3.md
+          - "S16 - Continuación de la evaluación de la Unidad III": ads/sesiones/S16_Continuacion_Evaluacion.md
+  - BD2:
+      - Inicio: bd2/index.md
+      - Silabos:
+          - Silabo 2026-2: bd2/silabo_bd2_2026_2.md
+          # Descomentar cuando termine la revisión (y quitar la línea del .gitignore):
+          # - Silabo 2027-1: bd2/silabo_bd2_2027_1.md
+      - "I. {{NOMBRE_UNIDAD_1}}":
+          - "S1 - {{TEMA_S1}}": bd2/sesiones/S01_Tema.md
+          - "S2 - {{TEMA_S2}}": bd2/sesiones/S02_Tema.md
+          - "S3 - {{TEMA_S3}}": bd2/sesiones/S03_Tema.md
+          - "S4 - {{TEMA_S4}}": bd2/sesiones/S04_Tema.md
+          - "S5 - Evaluación de la Unidad I": bd2/sesiones/S05_Evaluacion_Unidad_1.md
+      - "II. {{NOMBRE_UNIDAD_2}}":
+          - "S6 - {{TEMA_S6}}": bd2/sesiones/S06_Tema.md
+          - "S7 - {{TEMA_S7}}": bd2/sesiones/S07_Tema.md
+          - "S8 - {{TEMA_S8}}": bd2/sesiones/S08_Tema.md
+          - "S9 - {{TEMA_S9}}": bd2/sesiones/S09_Tema.md
+          - "S10 - {{TEMA_S10}}": bd2/sesiones/S10_Tema.md
+          - "S11 - {{TEMA_S11}}": bd2/sesiones/S11_Tema.md
+          - "S12 - Evaluación de la Unidad II": bd2/sesiones/S12_Evaluacion_Unidad_2.md
+      - "III. {{NOMBRE_UNIDAD_3}}":
+          - "S13 - {{TEMA_S13}}": bd2/sesiones/S13_Tema.md
+          - "S14 - {{TEMA_S14}}": bd2/sesiones/S14_Tema.md
+          - "S15 - Evaluación de la Unidad III": bd2/sesiones/S15_Evaluacion_Unidad_3.md
+          - "S16 - Continuación de la evaluación de la Unidad III": bd2/sesiones/S16_Continuacion_Evaluacion.md
+  - LP2:
+      - Inicio: lp2/index.md
+      - Silabos:
+          - Silabo 2026-2: lp2/silabo_lp2_2026_2.md
+          # Descomentar cuando termine la revisión (y quitar la línea del .gitignore):
+          # - Silabo 2027-1: lp2/silabo_lp2_2027_1.md
+      - "I. {{NOMBRE_UNIDAD_1}}":
+          - "S1 - {{TEMA_S1}}": lp2/sesiones/S01_Tema.md
+          - "S2 - {{TEMA_S2}}": lp2/sesiones/S02_Tema.md
+          - "S3 - {{TEMA_S3}}": lp2/sesiones/S03_Tema.md
+          - "S4 - {{TEMA_S4}}": lp2/sesiones/S04_Tema.md
+          - "S5 - Evaluación de la Unidad I": lp2/sesiones/S05_Evaluacion_Unidad_1.md
+      - "II. {{NOMBRE_UNIDAD_2}}":
+          - "S6 - {{TEMA_S6}}": lp2/sesiones/S06_Tema.md
+          - "S7 - {{TEMA_S7}}": lp2/sesiones/S07_Tema.md
+          - "S8 - {{TEMA_S8}}": lp2/sesiones/S08_Tema.md
+          - "S9 - {{TEMA_S9}}": lp2/sesiones/S09_Tema.md
+          - "S10 - {{TEMA_S10}}": lp2/sesiones/S10_Tema.md
+          - "S11 - {{TEMA_S11}}": lp2/sesiones/S11_Tema.md
+          - "S12 - Evaluación de la Unidad II": lp2/sesiones/S12_Evaluacion_Unidad_2.md
+      - "III. {{NOMBRE_UNIDAD_3}}":
+          - "S13 - {{TEMA_S13}}": lp2/sesiones/S13_Tema.md
+          - "S14 - {{TEMA_S14}}": lp2/sesiones/S14_Tema.md
+          - "S15 - Evaluación de la Unidad III": lp2/sesiones/S15_Evaluacion_Unidad_3.md
+          - "S16 - Continuación de la evaluación de la Unidad III": lp2/sesiones/S16_Continuacion_Evaluacion.md
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: es
+  features:
+    - navigation.tabs
+    - navigation.top
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.magiclink
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - toc:
+      permalink: true
+
+plugins:
+  - search
