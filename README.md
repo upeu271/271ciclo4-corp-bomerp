@@ -133,9 +133,25 @@
 
 ```mermaid
 flowchart LR
-    F["Angular (SPA)"] -->|HTTP| B["Spring Boot (API REST) + Keycloak"]
-    B --> D[("Oracle Database + Redis")]
+    F["Angular (SPA)"] -->|HTTP + JWT| B["Spring Boot (API REST)"]
+    F -->|inicio de sesión| K["Keycloak"]
+    B -->|valida el token| K
+    K --> P[("PostgreSQL<br/>de Keycloak")]
+    B --> D[("Oracle Database")]
+    B --> R[("Redis (caché)")]
 ```
+
+Monolito modular (Spring Modulith) con **Java 21** y **Spring Boot 4.0**, con persistencia en **Oracle Database 23 Free**.
+
+| Módulo | Responsable | Tipo | Transacción cabecera → detalle |
+|---|---|:---:|---|
+| `ventas` | {{RESPONSABLE_1}} | Transaccional | `Venta` → `DetalleVenta` |
+| `compras` | {{RESPONSABLE_2}} | Transaccional | `Compra` → `DetalleCompra` |
+| `inventario` | {{RESPONSABLE_3}} | Transaccional | `MovimientoInventario` → `DetalleMovimiento` |
+| `facturacion` | {{RESPONSABLE_4}} | Transaccional | `Comprobante` → `DetalleComprobante` |
+| `catalogo` | Común | Maestro | `Producto`, `Categoria` |
+
+<!-- Ajusta módulos, responsables y entidades a las de tu proyecto. -->
 
 <details open>
 <summary><b>Estructura del proyecto</b></summary>
@@ -168,7 +184,7 @@ flowchart LR
 | Frontend | Angular 22 |
 | Backend | Java 21, Spring Boot 4.0, Spring Modulith |
 | Base de datos | Oracle 23 Free |
-| Seguridad | Keycloak 26 |
+| Seguridad | Keycloak 26, con su propia base PostgreSQL 17 |
 | Caché | Redis 7.4 |
 | Observabilidad | Prometheus, Loki y Grafana |
 

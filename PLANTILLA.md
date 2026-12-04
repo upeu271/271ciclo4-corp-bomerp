@@ -4,6 +4,15 @@ Para docentes y grupos. El [README](README.md) es la presentación del proyecto 
 
 Antes de entregar, en el `README.md`: reemplaza todos los marcadores `{{ }}`, agrega logo y capturas, y cambia `upeu271/271ciclo4-corp-bomerp` por tu repositorio en la insignia, el enlace **Documentación** y el `git clone`. En **Demo** va la dirección de la demo en producción (`{{URL_PRODUCCION}}`).
 
+## Ejemplos de presentación
+
+Proyectos de referencia para ver cómo se presenta un README terminado:
+
+- [Kampu](https://github.com/soforee/kampu-app)
+- [PolloGordo](https://github.com/babela12/PolloGordo)
+
+Úsalos como guía de presentación; el contenido de tu README debe ser el de tu proyecto.
+
 ## Nombre de los repositorios
 
 ```text
