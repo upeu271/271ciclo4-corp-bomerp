@@ -27,12 +27,26 @@ Alumno:   <periodo><ciclo o sigla>-<campus>-<proyecto>
 | `corp` / `<campus>` | El segundo tramo dice de quién es: `corp` (corporativo) es el repo del docente: un solo material para Lima, Juliaca y Tarapoto, que sirve de plantilla; el campus (`lim`, `jul`, `tpp`) es de un grupo | `corp`, `jul`, `lim`, `tpp` |
 | `<proyecto>` | Nombre del proyecto, en minúsculas | `bomerp`, `kerp` |
 
-| Quién | Ejemplo |
-|---|---|
-| Docente | `271ciclo4-corp-bomerp` |
-| Alumno | `271ciclo4-jul-kerp` |
+| Tipo de proyecto | Docente (uno para los 3 campus) | Alumno Lima | Alumno Juliaca | Alumno Tarapoto |
+|---|---|---|---|---|
+| Integrador, ciclo 3 | `271ciclo3-corp-bomstart` | `271ciclo3-lim-kerp` | `271ciclo3-jul-kerp` | `271ciclo3-tpp-kerp` |
+| Integrador, ciclo 4 | `271ciclo4-corp-bomerp` | `271ciclo4-lim-kerp` | `271ciclo4-jul-kerp` | `271ciclo4-tpp-kerp` |
+| Sello (un curso) | `271dist-corp-pagatu` | `271dist-lim-kerp` | `271dist-jul-kerp` | `271dist-tpp-kerp` |
 
 La organización del periodo es `upeu<periodo>` (`upeu271`). La sección y el número de grupo van en los topics del repositorio (`seccion-g1`, `grupo-<numero>-<nombre-proyecto>`).
+
+## De dónde nace cada repositorio
+
+Todo repositorio de alumno nace del `corp` con **Use this template**; no se crea vacío ni se copian carpetas a mano.
+
+```mermaid
+flowchart TB
+    C["271ciclo4-corp-bomerp<br/>(docente, los 3 campus)"] -->|Use this template| L["271ciclo4-lim-kerp"]
+    C -->|Use this template| J["271ciclo4-jul-kerp"]
+    C -->|Use this template| T["271ciclo4-tpp-kerp"]
+```
+
+La copia es independiente: lo que el docente cambie después en el `corp` no llega solo a los repositorios ya creados.
 
 ## Docente
 
@@ -77,7 +91,7 @@ Un repositorio por grupo.
 
 ## Cómo usar la plantilla
 
-1. Copia esta carpeta y renómbrala como tu repositorio.
+1. Crea tu repositorio con **Use this template** y clónalo.
 2. Busca `{{` en todo el proyecto y reemplaza cada marcador. Los que se repiten (curso, unidades, productos) se reemplazan con "reemplazar en todos los archivos".
 3. Renombra los archivos `S0N_Tema.md` con el tema real y actualiza `mkdocs.yml`.
 4. Borra los comentarios `<!-- ... -->` cuando ya no los necesites (no se ven en el sitio).
