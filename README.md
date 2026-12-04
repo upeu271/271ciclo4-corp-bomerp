@@ -75,6 +75,7 @@
     <td align="center" valign="top" width="33%">
       <h3>ADS</h3>
       <b>Análisis y Diseño de Sistemas de Información</b><br />
+      <sub>Docente: {{DOCENTE_ADS}}</sub><br />
       <sub><i>Diseña la solución</i></sub>
       <p>Diseño Técnico Profesional Documentado</p>
       <a href="ads/">Código</a> &nbsp;·&nbsp; <a href="docs/ads/index.md">Documentación</a>
@@ -82,6 +83,7 @@
     <td align="center" valign="top" width="33%">
       <h3>BD2</h3>
       <b>Base de Datos II</b><br />
+      <sub>Docente: {{DOCENTE_BD2}}</sub><br />
       <sub><i>Administra los datos</i></sub>
       <p>Base de datos Oracle operativa, administrada, optimizada, auditada y resiliente</p>
       <a href="bd2/">Código</a> &nbsp;·&nbsp; <a href="docs/bd2/index.md">Documentación</a>
@@ -89,6 +91,7 @@
     <td align="center" valign="top" width="33%">
       <h3>LP2</h3>
       <b>Lenguaje de Programación II</b><br />
+      <sub>Docente: {{DOCENTE_LP2}}</sub><br />
       <sub><i>Construye la aplicación</i></sub>
       <p>ERP Full-Stack integrado, monitoreado y preparado para producción</p>
       <a href="lp2/">Código</a> &nbsp;·&nbsp; <a href="docs/lp2/index.md">Documentación</a>
@@ -273,6 +276,8 @@ cd {{CARPETA_FRONTEND}}
 
 ## Equipo
 
+### Equipo de desarrollo
+
 <!-- Reemplaza "ghost" por el usuario de GitHub de cada integrante (foto y enlace). -->
 
 <div align="center">
@@ -302,6 +307,17 @@ cd {{CARPETA_FRONTEND}}
   </tr>
 </table>
 </div>
+
+### Product Owner, patrocinador y stakeholders
+
+| Rol | Nombre | Organización o cargo | Participación |
+|---|---|---|---|
+| **Product Owner** | {{PRODUCT_OWNER}} | {{ORGANIZACION}} | Prioriza las funciones y acepta los entregables |
+| **Patrocinador** | {{PATROCINADOR}} | {{ORGANIZACION}} | Respalda el proyecto y aporta recursos |
+| **Stakeholder: usuario final** | {{USUARIO_FINAL}} | {{ORGANIZACION}} | Usa el sistema y valida que resuelva su necesidad |
+| **Stakeholder: {{OTRO_ROL}}** | {{OTRO_STAKEHOLDER}} | {{ORGANIZACION}} | {{SU_INTERES}} |
+
+<sub>Publica nombres de personas externas solo con su autorización.</sub>
 
 ---
 
