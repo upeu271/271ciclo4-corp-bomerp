@@ -113,7 +113,7 @@ Tiempo: 2h.
 
 **Propósito de la actividad:** obtener una ficha arquitectónica que justifique las decisiones de ADS, BD2 y LP2 en las sesiones siguientes.
 
-**Orientaciones metodológicas:** la ficha se arma por incrementos: cada paso agrega una tabla, a partir de una pregunta. Cada paso indica su modo: **en vivo** (el docente construye la tabla y tú la construyes a la par) o **replica** (la completas tú con la guía). Si te atrasas, copia de la guía lo que te falta y continúa con el grupo.
+**Orientaciones metodológicas:** la ficha se arma por incrementos: cada paso agrega una tabla, a partir de una pregunta. Si te atrasas, copia de la guía lo que te falta y continúa con el grupo.
 
 **Actividades para realizar:**
 
@@ -128,8 +128,6 @@ Tiempo: 2h.
 - **3.9** Documentar y subir el avance.
 
 ### 3.1 Definir el dominio y el proceso principal
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Pregunta:** ¿qué problema resuelve el sistema y para quién? Define también el nombre de tu proyecto (corto, en minúsculas): lo usarán los tres cursos.
 
@@ -148,8 +146,6 @@ Tiempo: 2h.
 
 ### 3.2 Identificar los stakeholders
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Pregunta:** ¿quiénes se ven afectados y qué esperan?
 
 **Tabla 3. Mapa de stakeholders**
@@ -165,8 +161,6 @@ Tiempo: 2h.
 **Producto del paso:** al menos cinco stakeholders, con su atributo asociado.
 
 ### 3.3 Priorizar los atributos de calidad
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Pregunta:** ¿qué cualidades, si fallan, hacen fracasar el sistema, y cómo se comprobarían?
 
@@ -184,8 +178,6 @@ Tiempo: 2h.
 
 ### 3.4 Registrar las restricciones
 
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
-
 **Pregunta:** ¿qué condiciones no puede violar la arquitectura?
 
 **Tabla 5. Restricciones**
@@ -201,8 +193,6 @@ Tiempo: 2h.
 
 ### 3.5 Elegir el estilo arquitectónico inicial
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Pregunta:** ¿qué estilo resuelve estos atributos con estas restricciones?
 
 **Tabla 6. Evaluación de estilos arquitectónicos**
@@ -217,8 +207,6 @@ Tiempo: 2h.
 **Producto del paso:** un estilo elegido frente a al menos una alternativa descartada, con su razón.
 
 ### 3.6 Bosquejar la arquitectura
-
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
 
 **Figura 3. Primer esquema arquitectónico de BomERP**
 
@@ -236,8 +224,6 @@ El esquema es intencionalmente simple: el modelo C4 completo se construye en S2.
 
 ### 3.7 Registrar las decisiones iniciales
 
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
-
 Una **ADR** (Architecture Decision Record) registra una decisión con su contexto y sus consecuencias.
 
 **Tabla 7. Decisiones arquitectónicas iniciales**
@@ -251,8 +237,6 @@ Una **ADR** (Architecture Decision Record) registra una decisión con su context
 **Producto del paso:** al menos tres decisiones con justificación y consecuencia.
 
 ### 3.8 Trazar ADS con BD2 y LP2
-
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
 
 **Tabla 8. Matriz de integración ADS, BD2 y LP2**
 

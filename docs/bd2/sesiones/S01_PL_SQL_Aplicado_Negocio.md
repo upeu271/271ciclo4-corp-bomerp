@@ -141,7 +141,7 @@ Tiempo: 2h.
 
 **Propósito de la actividad:** obtener un esquema con datos y tres objetos PL/SQL probados que sirvan de patrón para las sesiones siguientes.
 
-**Orientaciones metodológicas:** se construye por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: **en vivo** (el docente escribe y tú escribes a la par) o **replica** (lo escribes tú). Si te atrasas, copia de la guía lo que te falta y continúa con el grupo. No avances sin ver el resultado esperado.
+**Orientaciones metodológicas:** se construye por incrementos pequeños: una necesidad, poco código y una prueba. Si te atrasas, copia de la guía lo que te falta y continúa con el grupo. No avances sin ver el resultado esperado.
 
 **Actividades para realizar:**
 
@@ -172,9 +172,7 @@ Si tu equipo aún no tiene nombre de proyecto, defínelo hoy: corto, en minúscu
 
 ### 3.2 Levantar Oracle
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
-**Una sola base para el ciclo.** BD2 y LP2 comparten la base. Si ya existe el contenedor `bomerp-oracle`, **no crees otro**: salta al comando de conexión.
+**Una sola base para el ciclo.** BD2 y LP2 comparten la base. Si ya existe el contenedor `bomerp-oracle-dev`, **no crees otro**: salta al comando de conexión.
 
 **`compose-dev.yml`** (en `bd2/`):
 
@@ -184,7 +182,7 @@ name: bomerp-oracle-dev
 services:
   oracle:
     image: gvenzl/oracle-free:23
-    container_name: bomerp-oracle
+    container_name: bomerp-oracle-dev
     restart: unless-stopped
     ports:
       - "1521:1521"
@@ -214,7 +212,7 @@ docker ps
 La primera vez tarda unos minutos: espera a que `docker ps` muestre `(healthy)`. Entra como administrador:
 
 ```powershell
-docker exec -it bomerp-oracle sqlplus system/123456@localhost:1521/FREEPDB1
+docker exec -it bomerp-oracle-dev sqlplus system/123456@localhost:1521/FREEPDB1
 ```
 
 ```sql
@@ -226,8 +224,6 @@ SELECT name, open_mode FROM v$pdbs;
 **Error frecuente:** `ORA-12514` o conexión rechazada. El servicio debe ser `FREEPDB1` y el contenedor debe estar `healthy`.
 
 ### 3.3 Crear los usuarios
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 Dentro de `SQL>`, como `system`:
 
@@ -250,8 +246,6 @@ SELECT username, account_status FROM dba_users WHERE username IN ('BOM_CATALOGO'
 **Error frecuente:** `ORA-01920: user name conflicts with another user or role name`. Ya existe. En laboratorio puedes borrar y repetir: `DROP USER BOM_CATALOGO CASCADE;` (y lo mismo con `BOMERP_APP`).
 
 ### 3.4 Crear las tablas y sembrar datos
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** tener datos con los que probar la lógica antes de escribirla. Se conecta `system` y se califican los objetos con su dueño (`BOM_CATALOGO.`).
 
@@ -306,8 +300,6 @@ FROM BOM_CATALOGO.PRODUCTOS p JOIN BOM_CATALOGO.CATEGORIAS c ON c.ID = p.ID_CATE
 
 ### 3.5 Crear la función de negocio
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** calcular el valor de inventario de un producto en un solo lugar, para no repetir `precio * stock` en cada consulta. Parámetros solo de entrada (`IN`).
 
 ```sql
@@ -333,8 +325,6 @@ FROM BOM_CATALOGO.PRODUCTOS;
 **Error frecuente:** `Warning: Function created with compilation errors.` Ejecuta `SHOW ERRORS` para ver la línea y el mensaje.
 
 ### 3.6 Crear el procedimiento de registro
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** registrar un producto y devolver su identificador. Combina parámetros `IN` y `OUT`.
 
@@ -374,7 +364,7 @@ END;
 
 ### 3.7 Crear el procedimiento de descuento
 
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña. Combina el patrón anterior con `IN OUT`.
+Combina el patrón anterior con `IN OUT`.
 
 **Necesidad:** ajustar un precio y devolverlo ajustado **en el mismo parámetro**.
 
@@ -410,8 +400,6 @@ END;
 3. Crea una función que devuelva cuántos productos tiene una categoría.
 
 ### 3.8 Probar la regla crítica y conectar con ADS y LP2
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 La regla "el precio nunca es negativo" la protege la propia tabla, aunque alguien llame por otro camino:
 

@@ -142,7 +142,7 @@ Tiempo: 2h.
 
 **Propósito de la actividad:** obtener un backend que sirva de patrón para los módulos siguientes.
 
-**Orientaciones metodológicas:** se construye por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: **en vivo** (el docente escribe y tú escribes a la par) o **replica** (lo escribes tú). Si te atrasas, copia de la guía lo que te falta y continúa con el grupo. No avances sin ver el resultado esperado. Las pruebas están en PowerShell; en macOS o Linux usa `curl` o Swagger.
+**Orientaciones metodológicas:** se construye por incrementos pequeños: una necesidad, poco código y una prueba. Si te atrasas, copia de la guía lo que te falta y continúa con el grupo. No avances sin ver el resultado esperado. Las pruebas están en PowerShell; en macOS o Linux usa `curl` o Swagger.
 
 **Actividades para realizar:**
 
@@ -202,7 +202,8 @@ Antes de generar código, define el **nombre de tu proyecto**: corto, en minúsc
 | Package base | `pe.edu.upeu.<proyecto>` | `pe.edu.upeu.bomerp` |
 | Package de un módulo | `pe.edu.upeu.<proyecto>.<modulo>` | `pe.edu.upeu.bomerp.catalogo` |
 | Artifact Id | `<proyecto>-backend` | `bomerp-backend` |
-| Contenedor de Oracle | `<proyecto>-oracle` | `bomerp-oracle` |
+| Contenedor de Oracle (desarrollo) | `<proyecto>-oracle-dev` | `bomerp-oracle-dev` |
+| Contenedor de Oracle (producción) | `<proyecto>-oracle-prod` | `bomerp-oracle-prod` |
 
 Cambiar el nombre después obliga a mover carpetas y editar todos los archivos.
 
@@ -274,9 +275,7 @@ Failed to configure a DataSource: 'url' attribute is not specified and no embedd
 
 ### 3.3 Levantar Oracle
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
-**Una sola base para el ciclo.** BD2 y LP2 comparten la misma base de datos. Si ya levantaste el contenedor `bomerp-oracle` en BD2 S1, **no crees otro**: salta al comando de conexión.
+**Una sola base para el ciclo.** BD2 y LP2 comparten la misma base de datos. Si ya levantaste el contenedor `bomerp-oracle-dev` en BD2 S1, **no crees otro**: salta al comando de conexión.
 
 **`compose-dev.yml`** (en `lp2/bomerp-backend`):
 
@@ -286,7 +285,7 @@ name: bomerp-backend-dev
 services:
   oracle:
     image: gvenzl/oracle-free:23
-    container_name: bomerp-oracle
+    container_name: bomerp-oracle-dev
     restart: unless-stopped
     ports:
       - "1521:1521"
@@ -318,7 +317,7 @@ La primera vez, Oracle tarda unos minutos en iniciar. Espera a que `docker ps` m
 Entra como administrador y comprueba la base:
 
 ```powershell
-docker exec -it bomerp-oracle sqlplus system/123456@localhost:1521/FREEPDB1
+docker exec -it bomerp-oracle-dev sqlplus system/123456@localhost:1521/FREEPDB1
 ```
 
 ```sql
@@ -330,8 +329,6 @@ SELECT name, open_mode FROM v$pdbs;
 **Error frecuente:** `ORA-12514` o conexión rechazada. El servicio debe ser `FREEPDB1` y el contenedor debe estar `healthy`.
 
 ### 3.4 Crear los usuarios
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** un usuario dueño de las tablas y otro, sin ese poder, para el backend (mínimo privilegio). Si ya hiciste BD2 S1, ya existen: solo verifica.
 
@@ -356,8 +353,6 @@ SELECT username, account_status FROM dba_users WHERE username IN ('BOM_CATALOGO'
 **Error frecuente:** `ORA-01920: user name 'BOM_CATALOGO' conflicts with another user or role name`. Ya lo creaste antes; sigue con las tablas.
 
 ### 3.5 Crear las tablas y sembrar datos
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** tener datos que leer desde el backend, sin programar todavía el registro.
 
@@ -412,8 +407,6 @@ EXIT;
 **Error frecuente:** `ORA-01031: insufficient privileges` al crear las tablas. Conéctate como `system`: calificar `BOM_CATALOGO.` exige un privilegio que `BOM_CATALOGO` no tiene.
 
 ### 3.6 Configurar la aplicación
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 En `src/main/resources`, reemplaza `application.properties` por `application.yml` (elimina el `.properties`):
 
@@ -483,8 +476,6 @@ Los valores de `quiet-period` y `poll-interval` dan tiempo a que el editor termi
 
 ### 3.7 Verificar salud, recarga en caliente y OpenAPI
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 Con la aplicación corriendo, crea este controlador temporal:
 
 **`HelloController.java`** (nuevo, en `pe.edu.upeu.bomerp`)
@@ -542,8 +533,6 @@ Abre `http://localhost:8080/swagger-ui/index.html`: aparece "BomERP API v1" con 
 **Producto del paso:** `hello` responde, DevTools reinicia solo y Swagger muestra el contrato.
 
 ### 3.8 Listar categorías
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 **Necesidad:** ver desde la API las categorías que ya están en Oracle. Es el recorrido mínimo por todas las capas.
 
@@ -720,8 +709,6 @@ Invoke-RestMethod -Uri "http://localhost:8080/api/v1/categorias"
 
 ### 3.9 Obtener una categoría y responder el 404
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
-
 **Necesidad:** pedir una sola categoría y responder bien cuando no existe, con un mensaje que el cliente pueda entender.
 
 **`exception/ResourceNotFoundException.java`** (nuevo)
@@ -835,7 +822,7 @@ curl.exe -i http://localhost:8080/api/v1/categorias/9999
 
 ### 3.10 Listar productos
 
-**Modo: en vivo.** El docente escribe y tú escribes a la par. Es el mismo patrón de 3.8. En este punto `Producto` **no conoce** `Categoria`: la relación se construye en S3.
+Es el mismo patrón de 3.8. En este punto `Producto` **no conoce** `Categoria`: la relación se construye en S3.
 
 **Necesidad:** exponer el segundo recurso del catálogo con las mismas capas.
 
@@ -1012,7 +999,7 @@ Invoke-RestMethod -Uri "http://localhost:8080/api/v1/productos"
 
 ### 3.11 Obtener un producto
 
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña. Es el mismo patrón de 3.9.
+Es el mismo patrón de 3.9.
 
 **`catalogo/producto/service/ProductoService.java`** (agrega)
 
@@ -1081,8 +1068,6 @@ curl.exe -i http://localhost:8080/api/v1/productos/9999
 
 ### 3.12 Ejecutar dos instancias
 
-**Modo: replica.** Lo escribes tú, con la guía; el docente acompaña.
-
 Un backend debe poder escalar horizontalmente: varias copias idénticas, cada una en su puerto. Con el puerto fijo en `8080`, una segunda copia no arranca. Abre **otra terminal** en la carpeta del proyecto:
 
 ```powershell
@@ -1101,8 +1086,6 @@ Invoke-RestMethod -Uri "http://localhost:8081/actuator/health"
 **Error frecuente:** `Port 8080 was already in use`. La primera instancia sigue en ese puerto: levanta la segunda en 8081. Cierra la segunda con `Ctrl+C` antes de seguir.
 
 ### 3.13 Verificar los límites con Spring Modulith
-
-**Modo: en vivo.** El docente escribe y tú escribes a la par.
 
 Los límites entre módulos no se dejan en un documento: se **verifican** con una prueba. Crea:
 
