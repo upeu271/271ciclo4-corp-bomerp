@@ -5,13 +5,13 @@
 Esta sesión no enseña contenido nuevo: cierra la Unidad III de **Lenguaje de Programación II**. El sílabo (sesión 15) define dos actividades:
 
 1. Resolver la evaluación teórico-práctica de los temas de la Unidad III (sesiones S13-S14).
-2. Presentar y sustentar {{PRODUCTO_UNIDAD_3}}.
+2. Presentar y sustentar Aplicación Full-Stack empresarial integrada, optimizada, monitoreada, estabilizada y preparada para producción, con evidencias y sustentación técnica..
 
 ## 2. Producto evaluado
 
 Del sílabo, el producto de la Unidad III es:
 
-> {{DESCRIPCION_DEL_PRODUCTO_U3}}
+> Optimizas, integras y estabilizas la aplicación full-stack y sustentas el Proyecto Integrador.
 
 El producto completo vive en [`lp2-producto.md`](../../proyecto-integrador/u3/lp2-producto.md).
 

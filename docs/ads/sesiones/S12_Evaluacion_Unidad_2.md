@@ -5,13 +5,13 @@
 Esta sesión no enseña contenido nuevo: cierra la Unidad II de **Análisis y Diseño de Sistemas de Información**. El sílabo (sesión 12) define dos actividades:
 
 1. Resolver la evaluación teórico-práctica de los temas de la Unidad II (sesiones S6-S11).
-2. Presentar y sustentar {{PRODUCTO_UNIDAD_2}}.
+2. Presentar y sustentar Catálogo UML con patrones de diseño e integración aplicados..
 
 ## 2. Producto evaluado
 
 Del sílabo, el producto de la Unidad II es:
 
-> {{DESCRIPCION_DEL_PRODUCTO_U2}}
+> Modelas la estructura y el comportamiento del sistema con UML, patrones de software y mecanismos de integración empresarial.
 
 El producto completo vive en [`ads-producto.md`](../../proyecto-integrador/u2/ads-producto.md).
 

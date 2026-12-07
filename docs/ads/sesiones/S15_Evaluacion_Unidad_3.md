@@ -5,13 +5,13 @@
 Esta sesión no enseña contenido nuevo: cierra la Unidad III de **Análisis y Diseño de Sistemas de Información**. El sílabo (sesión 15) define dos actividades:
 
 1. Resolver la evaluación teórico-práctica de los temas de la Unidad III (sesiones S13-S14).
-2. Presentar y sustentar {{PRODUCTO_UNIDAD_3}}.
+2. Presentar y sustentar Diseño Técnico Profesional Documentado..
 
 ## 2. Producto evaluado
 
 Del sílabo, el producto de la Unidad III es:
 
-> {{DESCRIPCION_DEL_PRODUCTO_U3}}
+> Integras arquitectura, UML, patrones, integraciones y decisiones en un diseño técnico listo para implementarse.
 
 El producto completo vive en [`ads-producto.md`](../../proyecto-integrador/u3/ads-producto.md).
 

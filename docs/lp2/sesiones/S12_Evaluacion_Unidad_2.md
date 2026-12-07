@@ -4,14 +4,14 @@
 
 Esta sesión no enseña contenido nuevo: cierra la Unidad II de **Lenguaje de Programación II**. El sílabo (sesión 12) define dos actividades:
 
-1. Resolver la evaluación teórico-práctica de los temas de la Unidad II (sesiones S6-S11).
-2. Presentar y sustentar {{PRODUCTO_UNIDAD_2}}.
+1. Resolver la evaluación teórico-práctica de los temas de la Unidad II (sesiones S7-S11).
+2. Presentar y sustentar Frontend SPA empresarial seguro, conectado al backend, con navegación modular, CRUD de tablas independientes y dependientes, formularios transaccionales, consultas, reportes y control de acceso..
 
 ## 2. Producto evaluado
 
 Del sílabo, el producto de la Unidad II es:
 
-> {{DESCRIPCION_DEL_PRODUCTO_U2}}
+> Construyes una SPA conectada al backend, con navegación, CRUD, formularios transaccionales y seguridad con JWT, guards e interceptores.
 
 El producto completo vive en [`lp2-producto.md`](../../proyecto-integrador/u2/lp2-producto.md).
 
@@ -23,7 +23,7 @@ El producto completo vive en [`lp2-producto.md`](../../proyecto-integrador/u2/lp
 |---|---|---|
 | {{S}} | {{AVANCE}} | {{SECCION}} |
 
-## 3. Evaluación teórico-práctica (S6-S11)
+## 3. Evaluación teórico-práctica (S7-S11)
 
 El docente puede tomarla escrita, oral o mixta.
 

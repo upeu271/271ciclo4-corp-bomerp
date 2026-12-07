@@ -4,14 +4,14 @@
 
 Esta sesión no enseña contenido nuevo: cierra la Unidad II de **Base de Datos II**. El sílabo (sesión 12) define dos actividades:
 
-1. Resolver la evaluación teórico-práctica de los temas de la Unidad II (sesiones S6-S11).
-2. Presentar y sustentar {{PRODUCTO_UNIDAD_2}}.
+1. Resolver la evaluación teórico-práctica de los temas de la Unidad II (sesiones S7-S11).
+2. Presentar y sustentar Base de datos empresarial administrada, optimizada y asegurada..
 
 ## 2. Producto evaluado
 
 Del sílabo, el producto de la Unidad II es:
 
-> {{DESCRIPCION_DEL_PRODUCTO_U2}}
+> Administras la instancia, los usuarios, el almacenamiento, la seguridad, la auditoría y el rendimiento de la base.
 
 El producto completo vive en [`bd2-producto.md`](../../proyecto-integrador/u2/bd2-producto.md).
 
@@ -23,7 +23,7 @@ El producto completo vive en [`bd2-producto.md`](../../proyecto-integrador/u2/bd
 |---|---|---|
 | {{S}} | {{AVANCE}} | {{SECCION}} |
 
-## 3. Evaluación teórico-práctica (S6-S11)
+## 3. Evaluación teórico-práctica (S7-S11)
 
 El docente puede tomarla escrita, oral o mixta.
 

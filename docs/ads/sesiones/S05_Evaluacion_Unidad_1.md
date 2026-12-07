@@ -5,13 +5,13 @@
 Esta sesión no enseña contenido nuevo: cierra la Unidad I de **Análisis y Diseño de Sistemas de Información**. El sílabo (sesión 5) define dos actividades:
 
 1. Resolver la evaluación teórico-práctica de los temas de la Unidad I (sesiones S1-S4).
-2. Presentar y sustentar {{PRODUCTO_UNIDAD_1}}.
+2. Presentar y sustentar Arquitectura documentada mediante vistas arquitectónicas y principios de diseño aplicados..
 
 ## 2. Producto evaluado
 
 Del sílabo, el producto de la Unidad I es:
 
-> {{DESCRIPCION_DEL_PRODUCTO_U1}}
+> Defines la arquitectura del sistema aplicando principios de diseño estructural, la modelas con C4 y justificas las decisiones técnicas.
 
 El producto completo vive en [`ads-producto.md`](../../proyecto-integrador/u1/ads-producto.md).
 

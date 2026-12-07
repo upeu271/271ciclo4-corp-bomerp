@@ -2,23 +2,23 @@
 
 ## Corte U1
 
-{{QUE_DEMUESTRA_EL_CORTE_1}}
+El corte de Unidad 1 demuestra que el equipo tiene una base técnica empresarial: arquitectura documentada, motor transaccional Oracle y un backend REST preparado para la SPA.
 
 ## Dominio de ejemplo
 
-{{DOMINIO_DEL_DOCENTE}}. Es el ejemplo del docente, no el dominio obligatorio: cada grupo declara el suyo en el [brief](../brief.md).
+**BomERP: catálogo y ventas de un ERP comercial** (`Categoria`, `Producto`, `Venta`, `DetalleVenta`). Es el ejemplo del docente, no el dominio obligatorio: cada grupo declara el suyo en el [brief](../brief.md).
 
 ## Producto integrado U1
 
-**{{PRODUCTO_INTEGRADO_U1}}**
+**Arquitectura base documentada, motor transaccional Oracle optimizado y backend REST funcional preparado para la SPA.**
 
 ## Productos por curso
 
 | Curso | Producto U1 | Archivo |
 |---|---|---|
-| ADS | {{PRODUCTO_U1_ADS}} | [ADS U1](ads-producto.md) |
-| BD2 | {{PRODUCTO_U1_BD2}} | [BD2 U1](bd2-producto.md) |
-| LP2 | {{PRODUCTO_U1_LP2}} | [LP2 U1](lp2-producto.md) |
+| ADS | Arquitectura documentada mediante vistas arquitectónicas y principios de diseño aplicados. | [ADS U1](ads-producto.md) |
+| BD2 | Motor transaccional Oracle optimizado. | [BD2 U1](bd2-producto.md) |
+| LP2 | Backend REST empresarial con ORM, CRUD, objetos relacionados, operación cabecera–detalle, consultas, reportes, CORS, logs y pruebas. | [LP2 U1](lp2-producto.md) |
 
 ## Integración esperada
 
@@ -32,4 +32,7 @@ flowchart TB
 ## Evidencia mínima para presentar
 
 - Repositorio con topics académicos.
-- {{EVIDENCIA}}
+- Contexto, alcance, atributos de calidad y vistas C4 iniciales.
+- Esquema, PL/SQL, triggers, excepciones, consultas optimizadas e índices.
+- Backend ejecutable con CRUD, objetos relacionados, operación cabecera–detalle, consultas, CORS, logs y pruebas.
+- Trazabilidad entre arquitectura, objetos Oracle, endpoints y pruebas.

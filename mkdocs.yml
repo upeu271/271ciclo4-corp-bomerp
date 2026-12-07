@@ -35,23 +35,23 @@ nav:
           - Silabo 2026-2: ads/silabo_ads_2026_2.md
           # Descomentar cuando termine la revisión (y quitar la línea del .gitignore):
           # - Silabo 2027-1: ads/silabo_ads_2027_1.md
-      - "I. {{NOMBRE_UNIDAD_1}}":
-          - "S1 - {{TEMA_S1}}": ads/sesiones/S01_Tema.md
-          - "S2 - {{TEMA_S2}}": ads/sesiones/S02_Tema.md
-          - "S3 - {{TEMA_S3}}": ads/sesiones/S03_Tema.md
-          - "S4 - {{TEMA_S4}}": ads/sesiones/S04_Tema.md
+      - "I. Arquitectura y Diseño Estructural":
+          - "S1 - Fundamentos de arquitectura de software": ads/sesiones/S01_Fundamentos_Arquitectura_Software.md
+          - "S2 - Modelo C4 y vistas arquitectónicas": ads/sesiones/S02_Modelo_C4_Vistas_Arquitectonicas.md
+          - "S3 - Diseño estructural y principios SOLID": ads/sesiones/S03_Diseno_Estructural_Principios_SOLID.md
+          - "S4 - Arquitecturas modernas": ads/sesiones/S04_Arquitecturas_Modernas.md
           - "S5 - Evaluación de la Unidad I": ads/sesiones/S05_Evaluacion_Unidad_1.md
-      - "II. {{NOMBRE_UNIDAD_2}}":
-          - "S6 - {{TEMA_S6}}": ads/sesiones/S06_Tema.md
-          - "S7 - {{TEMA_S7}}": ads/sesiones/S07_Tema.md
-          - "S8 - {{TEMA_S8}}": ads/sesiones/S08_Tema.md
-          - "S9 - {{TEMA_S9}}": ads/sesiones/S09_Tema.md
-          - "S10 - {{TEMA_S10}}": ads/sesiones/S10_Tema.md
-          - "S11 - {{TEMA_S11}}": ads/sesiones/S11_Tema.md
+      - "II. Diseño Dinámico, Modelado UML y Patrones":
+          - "S6 - Descubrimiento y modelado del dominio": ads/sesiones/S06_Descubrimiento_Modelado_Dominio.md
+          - "S7 - Diseño de clases del dominio": ads/sesiones/S07_Diseno_Clases_Dominio.md
+          - "S8 - Diseño de clases avanzado y transformación objeto-relacional": ads/sesiones/S08_Diseno_Clases_Avanzado_Transformacion_Objeto.md
+          - "S9 - Diagramas dinámicos UML": ads/sesiones/S09_Diagramas_Dinamicos_UML.md
+          - "S10 - Patrones de diseño y arquitectura empresarial": ads/sesiones/S10_Patrones_Diseno_Arquitectura_Empresarial.md
+          - "S11 - Integración y sistemas empresariales": ads/sesiones/S11_Integracion_Sistemas_Empresariales.md
           - "S12 - Evaluación de la Unidad II": ads/sesiones/S12_Evaluacion_Unidad_2.md
-      - "III. {{NOMBRE_UNIDAD_3}}":
-          - "S13 - {{TEMA_S13}}": ads/sesiones/S13_Tema.md
-          - "S14 - {{TEMA_S14}}": ads/sesiones/S14_Tema.md
+      - "III. Proyecto de Diseño Técnico Profesional":
+          - "S13 - Integración del diseño técnico": ads/sesiones/S13_Integracion_Diseno_Tecnico.md
+          - "S14 - Decisiones arquitectónicas y trazabilidad": ads/sesiones/S14_Decisiones_Arquitectonicas_Trazabilidad.md
           - "S15 - Evaluación de la Unidad III": ads/sesiones/S15_Evaluacion_Unidad_3.md
           - "S16 - Continuación de la evaluación de la Unidad III": ads/sesiones/S16_Continuacion_Evaluacion.md
   - BD2:
@@ -60,23 +60,23 @@ nav:
           - Silabo 2026-2: bd2/silabo_bd2_2026_2.md
           # Descomentar cuando termine la revisión (y quitar la línea del .gitignore):
           # - Silabo 2027-1: bd2/silabo_bd2_2027_1.md
-      - "I. {{NOMBRE_UNIDAD_1}}":
-          - "S1 - {{TEMA_S1}}": bd2/sesiones/S01_Tema.md
-          - "S2 - {{TEMA_S2}}": bd2/sesiones/S02_Tema.md
-          - "S3 - {{TEMA_S3}}": bd2/sesiones/S03_Tema.md
-          - "S4 - {{TEMA_S4}}": bd2/sesiones/S04_Tema.md
-          - "S5 - Evaluación de la Unidad I": bd2/sesiones/S05_Evaluacion_Unidad_1.md
-      - "II. {{NOMBRE_UNIDAD_2}}":
-          - "S6 - {{TEMA_S6}}": bd2/sesiones/S06_Tema.md
-          - "S7 - {{TEMA_S7}}": bd2/sesiones/S07_Tema.md
-          - "S8 - {{TEMA_S8}}": bd2/sesiones/S08_Tema.md
-          - "S9 - {{TEMA_S9}}": bd2/sesiones/S09_Tema.md
-          - "S10 - {{TEMA_S10}}": bd2/sesiones/S10_Tema.md
-          - "S11 - {{TEMA_S11}}": bd2/sesiones/S11_Tema.md
+      - "I. Programación y optimización (Oracle XE)":
+          - "S1 - PL/SQL aplicado al negocio": bd2/sesiones/S01_PL_SQL_Aplicado_Negocio.md
+          - "S2 - Triggers DML y auditoría": bd2/sesiones/S02_Triggers_DML_Auditoria.md
+          - "S3 - Manejo de excepciones y robustez": bd2/sesiones/S03_Manejo_Excepciones_Robustez.md
+          - "S4 - Optimización de consultas SQL": bd2/sesiones/S04_Optimizacion_Consultas_SQL.md
+          - "S5 - Índices para optimización": bd2/sesiones/S05_Indices_Optimizacion.md
+          - "S6 - Evaluación de la Unidad I": bd2/sesiones/S06_Evaluacion_Unidad_1.md
+      - "II. Administración, almacenamiento, seguridad y optimización":
+          - "S7 - Arquitectura Oracle e instancia": bd2/sesiones/S07_Arquitectura_Oracle_Instancia.md
+          - "S8 - Gestión de usuarios, roles y privilegios": bd2/sesiones/S08_Gestion_Usuarios_Roles_Privilegios.md
+          - "S9 - Administración del almacenamiento y seguridad": bd2/sesiones/S09_Administracion_Almacenamiento_Seguridad.md
+          - "S10 - Optimización del rendimiento": bd2/sesiones/S10_Optimizacion_Rendimiento.md
+          - "S11 - Particionamiento y escalabilidad": bd2/sesiones/S11_Particionamiento_Escalabilidad.md
           - "S12 - Evaluación de la Unidad II": bd2/sesiones/S12_Evaluacion_Unidad_2.md
-      - "III. {{NOMBRE_UNIDAD_3}}":
-          - "S13 - {{TEMA_S13}}": bd2/sesiones/S13_Tema.md
-          - "S14 - {{TEMA_S14}}": bd2/sesiones/S14_Tema.md
+      - "III. Continuidad del negocio y operación empresarial":
+          - "S13 - Backup y recovery con RMAN": bd2/sesiones/S13_Backup_Recovery_RMAN.md
+          - "S14 - Monitoreo y diagnóstico": bd2/sesiones/S14_Monitoreo_Diagnostico.md
           - "S15 - Evaluación de la Unidad III": bd2/sesiones/S15_Evaluacion_Unidad_3.md
           - "S16 - Continuación de la evaluación de la Unidad III": bd2/sesiones/S16_Continuacion_Evaluacion.md
   - LP2:
@@ -85,23 +85,23 @@ nav:
           - Silabo 2026-2: lp2/silabo_lp2_2026_2.md
           # Descomentar cuando termine la revisión (y quitar la línea del .gitignore):
           # - Silabo 2027-1: lp2/silabo_lp2_2027_1.md
-      - "I. {{NOMBRE_UNIDAD_1}}":
-          - "S1 - {{TEMA_S1}}": lp2/sesiones/S01_Tema.md
-          - "S2 - {{TEMA_S2}}": lp2/sesiones/S02_Tema.md
-          - "S3 - {{TEMA_S3}}": lp2/sesiones/S03_Tema.md
-          - "S4 - {{TEMA_S4}}": lp2/sesiones/S04_Tema.md
-          - "S5 - Evaluación de la Unidad I": lp2/sesiones/S05_Evaluacion_Unidad_1.md
-      - "II. {{NOMBRE_UNIDAD_2}}":
-          - "S6 - {{TEMA_S6}}": lp2/sesiones/S06_Tema.md
-          - "S7 - {{TEMA_S7}}": lp2/sesiones/S07_Tema.md
-          - "S8 - {{TEMA_S8}}": lp2/sesiones/S08_Tema.md
-          - "S9 - {{TEMA_S9}}": lp2/sesiones/S09_Tema.md
-          - "S10 - {{TEMA_S10}}": lp2/sesiones/S10_Tema.md
-          - "S11 - {{TEMA_S11}}": lp2/sesiones/S11_Tema.md
+      - "I. Backend REST empresarial":
+          - "S1 - Arquitectura backend REST profesional": lp2/sesiones/S01_Arquitectura_Backend_REST_Profesional.md
+          - "S2 - CRUD REST completo de una entidad principal": lp2/sesiones/S02_CRUD_REST_Completo_Entidad_Principal.md
+          - "S3 - Gestión de objetos relacionados mediante REST y ORM": lp2/sesiones/S03_Gestion_Objetos_Relacionados_REST_ORM.md
+          - "S4 - Procesamiento de operaciones del dominio con cabecera–detalle": lp2/sesiones/S04_Procesamiento_Operaciones_Dominio_Cabeceradetalle.md
+          - "S5 - Consultas empresariales, reportes REST e integración con el futuro frontend": lp2/sesiones/S05_Consultas_Empresariales_Reportes_REST_Integracion.md
+          - "S6 - Evaluación de la Unidad I": lp2/sesiones/S06_Evaluacion_Unidad_1.md
+      - "II. Frontend SPA empresarial seguro":
+          - "S7 - Creación y arquitectura de la SPA": lp2/sesiones/S07_Creacion_Arquitectura_SPA.md
+          - "S8 - CRUD de tablas dependientes": lp2/sesiones/S08_CRUD_Tablas_Dependientes.md
+          - "S9 - Formularios transaccionales con cabecera–detalle": lp2/sesiones/S09_Formularios_Transaccionales_Cabeceradetalle.md
+          - "S10 - Seguridad backend": lp2/sesiones/S10_Seguridad_Backend.md
+          - "S11 - Seguridad frontend": lp2/sesiones/S11_Seguridad_Frontend.md
           - "S12 - Evaluación de la Unidad II": lp2/sesiones/S12_Evaluacion_Unidad_2.md
-      - "III. {{NOMBRE_UNIDAD_3}}":
-          - "S13 - {{TEMA_S13}}": lp2/sesiones/S13_Tema.md
-          - "S14 - {{TEMA_S14}}": lp2/sesiones/S14_Tema.md
+      - "III. Proyecto Integrador Full-Stack":
+          - "S13 - Optimización y preparación para producción": lp2/sesiones/S13_Optimizacion_Preparacion_Produccion.md
+          - "S14 - Integración y estabilización": lp2/sesiones/S14_Integracion_Estabilizacion.md
           - "S15 - Evaluación de la Unidad III": lp2/sesiones/S15_Evaluacion_Unidad_3.md
           - "S16 - Continuación de la evaluación de la Unidad III": lp2/sesiones/S16_Continuacion_Evaluacion.md
 

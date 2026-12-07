@@ -5,13 +5,13 @@
 Esta sesión no enseña contenido nuevo: cierra la Unidad III de **Base de Datos II**. El sílabo (sesión 15) define dos actividades:
 
 1. Resolver la evaluación teórico-práctica de los temas de la Unidad III (sesiones S13-S14).
-2. Presentar y sustentar {{PRODUCTO_UNIDAD_3}}.
+2. Presentar y sustentar Base de datos empresarial Oracle operativa, administrada, optimizada, auditada y resiliente..
 
 ## 2. Producto evaluado
 
 Del sílabo, el producto de la Unidad III es:
 
-> {{DESCRIPCION_DEL_PRODUCTO_U3}}
+> Garantizas la continuidad del negocio con respaldo, recuperación, monitoreo y diagnóstico, y sustentas el producto final.
 
 El producto completo vive en [`bd2-producto.md`](../../proyecto-integrador/u3/bd2-producto.md).
 

@@ -2,23 +2,23 @@
 
 ## Corte U3
 
-{{QUE_DEMUESTRA_EL_CORTE_3}}
+El corte de Unidad 3 cierra el producto final: operado, recuperable, monitoreado, explicado y defendido.
 
 ## Dominio de ejemplo
 
-{{DOMINIO_DEL_DOCENTE}}. Es el ejemplo del docente, no el dominio obligatorio: cada grupo declara el suyo en el [brief](../brief.md).
+**BomERP: catálogo y ventas de un ERP comercial** (`Categoria`, `Producto`, `Venta`, `DetalleVenta`). Es el ejemplo del docente, no el dominio obligatorio: cada grupo declara el suyo en el [brief](../brief.md).
 
 ## Producto integrado U3
 
-**{{PRODUCTO_INTEGRADO_U3}}**
+**Aplicación Full-Stack empresarial integrada con diseño técnico profesional documentado y base Oracle resiliente, optimizada, monitoreada y estabilizada.**
 
 ## Productos por curso
 
 | Curso | Producto U3 | Archivo |
 |---|---|---|
-| ADS | {{PRODUCTO_U3_ADS}} | [ADS U3](ads-producto.md) |
-| BD2 | {{PRODUCTO_U3_BD2}} | [BD2 U3](bd2-producto.md) |
-| LP2 | {{PRODUCTO_U3_LP2}} | [LP2 U3](lp2-producto.md) |
+| ADS | Diseño Técnico Profesional Documentado. | [ADS U3](ads-producto.md) |
+| BD2 | Base de datos empresarial Oracle operativa, administrada, optimizada, auditada y resiliente. | [BD2 U3](bd2-producto.md) |
+| LP2 | Aplicación Full-Stack empresarial integrada, optimizada, monitoreada, estabilizada y preparada para producción, con evidencias y sustentación técnica. | [LP2 U3](lp2-producto.md) |
 
 ## Integración esperada
 
@@ -32,4 +32,7 @@ flowchart TB
 ## Evidencia mínima para presentar
 
 - Repositorio con topics académicos.
-- {{EVIDENCIA}}
+- Diseño técnico final con ADRs y matriz de trazabilidad.
+- Respaldo, recuperación, monitoreo y diagnóstico Oracle.
+- Optimización, caché, logging, paginación, auditoría y pruebas end-to-end.
+- Guía de ejecución, repositorio con topics y documentación publicada.
