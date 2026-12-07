@@ -4729,7 +4729,7 @@
 <p>Tiempo: 2h.</p>
 <p><strong>Actividad:</strong> construcción guiada del backend <code>bomerp-backend</code> hasta exponer el catálogo de solo lectura (Producto de la sesión en 1.4).</p>
 <p><strong>Propósito de la actividad:</strong> obtener un backend que sirva de patrón para los módulos siguientes.</p>
-<p><strong>Orientaciones metodológicas:</strong> se construye por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: <strong>en vivo</strong> (el docente escribe y tú escribes a la par) o <strong>replica</strong> (lo escribes tú). Si te atrasas, copia de la guía lo que te falta y continúa con el grupo. No avances sin ver el resultado esperado. Las pruebas están en PowerShell; en macOS o Linux usa <code>curl</code> o Swagger.</p>
+<p><strong>Orientaciones metodológicas:</strong> se construye por incrementos pequeños: una necesidad, poco código y una prueba. Si te atrasas, copia de la guía lo que te falta y continúa con el grupo. No avances sin ver el resultado esperado. Las pruebas están en PowerShell; en macOS o Linux usa <code>curl</code> o Swagger.</p>
 <p><strong>Actividades para realizar:</strong></p>
 <ul>
 <li><strong>3.1</strong> Verificar el punto de partida.</li>
@@ -4797,9 +4797,14 @@
 <td><code>bomerp-backend</code></td>
 </tr>
 <tr>
-<td>Contenedor de Oracle</td>
-<td><code>&lt;proyecto&gt;-oracle</code></td>
-<td><code>bomerp-oracle</code></td>
+<td>Contenedor de Oracle (desarrollo)</td>
+<td><code>&lt;proyecto&gt;-oracle-dev</code></td>
+<td><code>bomerp-oracle-dev</code></td>
+</tr>
+<tr>
+<td>Contenedor de Oracle (producción)</td>
+<td><code>&lt;proyecto&gt;-oracle-prod</code></td>
+<td><code>bomerp-oracle-prod</code></td>
 </tr>
 </tbody>
 </table>
@@ -4879,15 +4884,14 @@ No registra ventas, compras ni usuarios.
 </code></pre></div>
 <p><strong>Producto del paso:</strong> proyecto en <code>lp2/bomerp-backend</code>, con el nombre del proyecto en el package.</p>
 <h3 id="33-levantar-oracle">3.3 Levantar Oracle<a class="headerlink" href="#33-levantar-oracle" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
-<p><strong>Una sola base para el ciclo.</strong> BD2 y LP2 comparten la misma base de datos. Si ya levantaste el contenedor <code>bomerp-oracle</code> en BD2 S1, <strong>no crees otro</strong>: salta al comando de conexión.</p>
+<p><strong>Una sola base para el ciclo.</strong> BD2 y LP2 comparten la misma base de datos. Si ya levantaste el contenedor <code>bomerp-oracle-dev</code> en BD2 S1, <strong>no crees otro</strong>: salta al comando de conexión.</p>
 <p><strong><code>compose-dev.yml</code></strong> (en <code>lp2/bomerp-backend</code>):</p>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bomerp-backend-dev</span>
 
 <span class="nt">services</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">oracle</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gvenzl/oracle-free:23</span>
-<span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bomerp-oracle</span>
+<span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bomerp-oracle-dev</span>
 <span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
 <span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"1521:1521"</span>
@@ -4912,14 +4916,13 @@ No registra ventas, compras ni usuarios.
 </code></pre></div>
 <p>La primera vez, Oracle tarda unos minutos en iniciar. Espera a que <code>docker ps</code> muestre <code>(healthy)</code>.</p>
 <p>Entra como administrador y comprueba la base:</p>
-<div class="highlight"><pre><span></span><code><span class="n">docker</span> <span class="n">exec</span> <span class="n">-it</span> <span class="n">bomerp-oracle</span> <span class="n">sqlplus</span> <span class="n">system</span><span class="p">/</span><span class="n">123456</span><span class="nv">@localhost</span><span class="p">:</span><span class="n">1521</span><span class="p">/</span><span class="n">FREEPDB1</span>
+<div class="highlight"><pre><span></span><code><span class="n">docker</span> <span class="n">exec</span> <span class="n">-it</span> <span class="n">bomerp-oracle-dev</span> <span class="n">sqlplus</span> <span class="n">system</span><span class="p">/</span><span class="n">123456</span><span class="nv">@localhost</span><span class="p">:</span><span class="n">1521</span><span class="p">/</span><span class="n">FREEPDB1</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">open_mode</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">v$pdbs</span><span class="p">;</span>
 </code></pre></div>
 <p><strong>Producto del paso:</strong> el prompt <code>SQL&gt;</code> y la base <code>FREEPDB1</code> en <code>READ WRITE</code>. Déjalo abierto para los dos pasos siguientes.</p>
 <p><strong>Error frecuente:</strong> <code>ORA-12514</code> o conexión rechazada. El servicio debe ser <code>FREEPDB1</code> y el contenedor debe estar <code>healthy</code>.</p>
 <h3 id="34-crear-los-usuarios">3.4 Crear los usuarios<a class="headerlink" href="#34-crear-los-usuarios" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> un usuario dueño de las tablas y otro, sin ese poder, para el backend (mínimo privilegio). Si ya hiciste BD2 S1, ya existen: solo verifica.</p>
 <p>Dentro de <code>SQL&gt;</code>, como administrador:</p>
 <div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="n">BOM_CATALOGO</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="ss">"123456"</span><span class="w"> </span><span class="n">QUOTA</span><span class="w"> </span><span class="n">UNLIMITED</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">USERS</span><span class="p">;</span>
@@ -4934,7 +4937,6 @@ No registra ventas, compras ni usuarios.
 <p><strong>Producto del paso:</strong> dos usuarios en estado <code>OPEN</code>.</p>
 <p><strong>Error frecuente:</strong> <code>ORA-01920: user name 'BOM_CATALOGO' conflicts with another user or role name</code>. Ya lo creaste antes; sigue con las tablas.</p>
 <h3 id="35-crear-las-tablas-y-sembrar-datos">3.5 Crear las tablas y sembrar datos<a class="headerlink" href="#35-crear-las-tablas-y-sembrar-datos" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> tener datos que leer desde el backend, sin programar todavía el registro.</p>
 <div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">BOM_CATALOGO</span><span class="p">.</span><span class="n">CATEGORIAS</span><span class="w"> </span><span class="p">(</span>
 <span class="w">    </span><span class="n">ID</span><span class="w"> </span><span class="nb">NUMBER</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
@@ -4977,7 +4979,6 @@ No registra ventas, compras ni usuarios.
 <p><strong>Producto del paso:</strong> dos categorías y tres productos.</p>
 <p><strong>Error frecuente:</strong> <code>ORA-01031: insufficient privileges</code> al crear las tablas. Conéctate como <code>system</code>: calificar <code>BOM_CATALOGO.</code> exige un privilegio que <code>BOM_CATALOGO</code> no tiene.</p>
 <h3 id="36-configurar-la-aplicacion">3.6 Configurar la aplicación<a class="headerlink" href="#36-configurar-la-aplicacion" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p>En <code>src/main/resources</code>, reemplaza <code>application.properties</code> por <code>application.yml</code> (elimina el <code>.properties</code>):</p>
 <div class="highlight"><pre><span></span><code><span class="nt">spring</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">application</span><span class="p">:</span>
@@ -5034,7 +5035,6 @@ No registra ventas, compras ni usuarios.
 <p><strong>Producto del paso:</strong> la aplicación arranca en el puerto 8080 y <code>http://localhost:8080/actuator/health</code> responde <code>"status":"UP"</code>.</p>
 <p><strong>Error frecuente:</strong> <code>ORA-01017: invalid username/password</code> o <code>ORA-12514</code>. Revisa el usuario <code>BOMERP_APP</code>, su clave y que el servicio sea <code>FREEPDB1</code>.</p>
 <h3 id="37-verificar-salud-recarga-en-caliente-y-openapi">3.7 Verificar salud, recarga en caliente y OpenAPI<a class="headerlink" href="#37-verificar-salud-recarga-en-caliente-y-openapi" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p>Con la aplicación corriendo, crea este controlador temporal:</p>
 <p><strong><code>HelloController.java</code></strong> (nuevo, en <code>pe.edu.upeu.bomerp</code>)</p>
 <div class="highlight"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nn">pe.edu.upeu.bomerp</span><span class="p">;</span>
@@ -5079,7 +5079,6 @@ No registra ventas, compras ni usuarios.
 <p>Abre <code>http://localhost:8080/swagger-ui/index.html</code>: aparece "BomERP API v1" con el endpoint <code>hello</code>.</p>
 <p><strong>Producto del paso:</strong> <code>hello</code> responde, DevTools reinicia solo y Swagger muestra el contrato.</p>
 <h3 id="38-listar-categorias">3.8 Listar categorías<a class="headerlink" href="#38-listar-categorias" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> ver desde la API las categorías que ya están en Oracle. Es el recorrido mínimo por todas las capas.</p>
 <p>Antes de escribir: ¿qué capa recibe la petición y cuál consulta la base?</p>
 <p><strong><code>catalogo/categoria/entity/Categoria.java</code></strong> (nuevo)</p>
@@ -5225,7 +5224,6 @@ No registra ventas, compras ni usuarios.
 <p><strong>Error frecuente:</strong> <code>No qualifying bean of type '...CategoriaMapper'</code>. Falta <code>mapstruct-processor</code> en el <code>pom.xml</code>. Si ya está, detén la aplicación y vuelve a ejecutarla para que genere la implementación.</p>
 <p><strong>Error frecuente:</strong> <code>Schema-validation: missing column</code>. El nombre de una columna en la entidad no coincide con la tabla.</p>
 <h3 id="39-obtener-una-categoria-y-responder-el-404">3.9 Obtener una categoría y responder el 404<a class="headerlink" href="#39-obtener-una-categoria-y-responder-el-404" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> pedir una sola categoría y responder bien cuando no existe, con un mensaje que el cliente pueda entender.</p>
 <p><strong><code>exception/ResourceNotFoundException.java</code></strong> (nuevo)</p>
 <div class="highlight"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nn">pe.edu.upeu.bomerp.exception</span><span class="p">;</span>
@@ -5305,7 +5303,7 @@ No registra ventas, compras ni usuarios.
 </code></pre></div>
 <p><strong>Producto del paso:</strong> <code>200</code> con la categoría 1 y <code>404</code> con el mensaje "Categoria no encontrada: 9999".</p>
 <h3 id="310-listar-productos">3.10 Listar productos<a class="headerlink" href="#310-listar-productos" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par. Es el mismo patrón de 3.8. En este punto <code>Producto</code> <strong>no conoce</strong> <code>Categoria</code>: la relación se construye en S3.</p>
+<p>Es el mismo patrón de 3.8. En este punto <code>Producto</code> <strong>no conoce</strong> <code>Categoria</code>: la relación se construye en S3.</p>
 <p><strong>Necesidad:</strong> exponer el segundo recurso del catálogo con las mismas capas.</p>
 <p><strong><code>catalogo/producto/entity/Producto.java</code></strong> (nuevo)</p>
 <div class="highlight"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nn">pe.edu.upeu.bomerp.catalogo.producto.entity</span><span class="p">;</span>
@@ -5454,7 +5452,7 @@ No registra ventas, compras ni usuarios.
 </code></pre></div>
 <p><strong>Producto del paso:</strong> los tres productos sembrados, sin exponer la entidad.</p>
 <h3 id="311-obtener-un-producto">3.11 Obtener un producto<a class="headerlink" href="#311-obtener-un-producto" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña. Es el mismo patrón de 3.9.</p>
+<p>Es el mismo patrón de 3.9.</p>
 <p><strong><code>catalogo/producto/service/ProductoService.java</code></strong> (agrega)</p>
 <p>Dentro de la clase:</p>
 <div class="highlight"><pre><span></span><code><span class="w">    </span><span class="n">ProductoResponse</span><span class="w"> </span><span class="nf">obtener</span><span class="p">(</span><span class="n">Long</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
@@ -5499,7 +5497,6 @@ No registra ventas, compras ni usuarios.
 <li>Agrega <code>GET /api/v1/productos/{id}/valor-inventario</code> que devuelva <code>precio * stock</code>.</li>
 </ol>
 <h3 id="312-ejecutar-dos-instancias">3.12 Ejecutar dos instancias<a class="headerlink" href="#312-ejecutar-dos-instancias" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña.</p>
 <p>Un backend debe poder escalar horizontalmente: varias copias idénticas, cada una en su puerto. Con el puerto fijo en <code>8080</code>, una segunda copia no arranca. Abre <strong>otra terminal</strong> en la carpeta del proyecto:</p>
 <div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">mvnw</span><span class="p">.</span><span class="n">cmd</span> <span class="n">spring-boot</span><span class="p">:</span><span class="n">run</span> <span class="s2">"-Dspring-boot.run.arguments=--server.port=8081"</span>
 </code></pre></div>
@@ -5510,7 +5507,6 @@ No registra ventas, compras ni usuarios.
 <p><strong>Producto del paso:</strong> las dos instancias (8080 y 8081) responden, conectadas a la misma base.</p>
 <p><strong>Error frecuente:</strong> <code>Port 8080 was already in use</code>. La primera instancia sigue en ese puerto: levanta la segunda en 8081. Cierra la segunda con <code>Ctrl+C</code> antes de seguir.</p>
 <h3 id="313-verificar-los-limites-con-spring-modulith">3.13 Verificar los límites con Spring Modulith<a class="headerlink" href="#313-verificar-los-limites-con-spring-modulith" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p>Los límites entre módulos no se dejan en un documento: se <strong>verifican</strong> con una prueba. Crea:</p>
 <p><strong><code>src/test/java/pe/edu/upeu/bomerp/ModularityTests.java</code></strong> (nuevo)</p>
 <div class="highlight"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nn">pe.edu.upeu.bomerp</span><span class="p">;</span>

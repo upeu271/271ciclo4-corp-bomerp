@@ -4557,7 +4557,7 @@
 <p>Tiempo: 2h.</p>
 <p><strong>Actividad:</strong> construcción guiada del esquema <code>BOM_CATALOGO</code> y su primer motor transaccional (Producto de la sesión en 1.4).</p>
 <p><strong>Propósito de la actividad:</strong> obtener un esquema con datos y tres objetos PL/SQL probados que sirvan de patrón para las sesiones siguientes.</p>
-<p><strong>Orientaciones metodológicas:</strong> se construye por incrementos pequeños: una necesidad, poco código y una prueba. Cada paso indica su modo: <strong>en vivo</strong> (el docente escribe y tú escribes a la par) o <strong>replica</strong> (lo escribes tú). Si te atrasas, copia de la guía lo que te falta y continúa con el grupo. No avances sin ver el resultado esperado.</p>
+<p><strong>Orientaciones metodológicas:</strong> se construye por incrementos pequeños: una necesidad, poco código y una prueba. Si te atrasas, copia de la guía lo que te falta y continúa con el grupo. No avances sin ver el resultado esperado.</p>
 <p><strong>Actividades para realizar:</strong></p>
 <ul>
 <li><strong>3.1</strong> Definir el proyecto y la operación transaccional.</li>
@@ -4601,15 +4601,14 @@
 </table>
 <p><strong>Producto del paso:</strong> tabla completada para tu proyecto, con una regla crítica concreta.</p>
 <h3 id="32-levantar-oracle">3.2 Levantar Oracle<a class="headerlink" href="#32-levantar-oracle" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
-<p><strong>Una sola base para el ciclo.</strong> BD2 y LP2 comparten la base. Si ya existe el contenedor <code>bomerp-oracle</code>, <strong>no crees otro</strong>: salta al comando de conexión.</p>
+<p><strong>Una sola base para el ciclo.</strong> BD2 y LP2 comparten la base. Si ya existe el contenedor <code>bomerp-oracle-dev</code>, <strong>no crees otro</strong>: salta al comando de conexión.</p>
 <p><strong><code>compose-dev.yml</code></strong> (en <code>bd2/</code>):</p>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bomerp-oracle-dev</span>
 
 <span class="nt">services</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">oracle</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gvenzl/oracle-free:23</span>
-<span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bomerp-oracle</span>
+<span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bomerp-oracle-dev</span>
 <span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
 <span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"1521:1521"</span>
@@ -4633,14 +4632,13 @@
 <span class="n">docker</span> <span class="nb">ps</span>
 </code></pre></div>
 <p>La primera vez tarda unos minutos: espera a que <code>docker ps</code> muestre <code>(healthy)</code>. Entra como administrador:</p>
-<div class="highlight"><pre><span></span><code><span class="n">docker</span> <span class="n">exec</span> <span class="n">-it</span> <span class="n">bomerp-oracle</span> <span class="n">sqlplus</span> <span class="n">system</span><span class="p">/</span><span class="n">123456</span><span class="nv">@localhost</span><span class="p">:</span><span class="n">1521</span><span class="p">/</span><span class="n">FREEPDB1</span>
+<div class="highlight"><pre><span></span><code><span class="n">docker</span> <span class="n">exec</span> <span class="n">-it</span> <span class="n">bomerp-oracle-dev</span> <span class="n">sqlplus</span> <span class="n">system</span><span class="p">/</span><span class="n">123456</span><span class="nv">@localhost</span><span class="p">:</span><span class="n">1521</span><span class="p">/</span><span class="n">FREEPDB1</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">open_mode</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">v$pdbs</span><span class="p">;</span>
 </code></pre></div>
 <p><strong>Producto del paso:</strong> el prompt <code>SQL&gt;</code> y la base <code>FREEPDB1</code> en <code>READ WRITE</code>.</p>
 <p><strong>Error frecuente:</strong> <code>ORA-12514</code> o conexión rechazada. El servicio debe ser <code>FREEPDB1</code> y el contenedor debe estar <code>healthy</code>.</p>
 <h3 id="33-crear-los-usuarios">3.3 Crear los usuarios<a class="headerlink" href="#33-crear-los-usuarios" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p>Dentro de <code>SQL&gt;</code>, como <code>system</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="n">BOM_CATALOGO</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="ss">"123456"</span><span class="w"> </span><span class="n">QUOTA</span><span class="w"> </span><span class="n">UNLIMITED</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">USERS</span><span class="p">;</span>
 <span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="n">BOMERP_APP</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="ss">"123456"</span><span class="p">;</span>
@@ -4654,7 +4652,6 @@
 <p><strong>Producto del paso:</strong> dos usuarios en estado <code>OPEN</code>.</p>
 <p><strong>Error frecuente:</strong> <code>ORA-01920: user name conflicts with another user or role name</code>. Ya existe. En laboratorio puedes borrar y repetir: <code>DROP USER BOM_CATALOGO CASCADE;</code> (y lo mismo con <code>BOMERP_APP</code>).</p>
 <h3 id="34-crear-las-tablas-y-sembrar-datos">3.4 Crear las tablas y sembrar datos<a class="headerlink" href="#34-crear-las-tablas-y-sembrar-datos" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> tener datos con los que probar la lógica antes de escribirla. Se conecta <code>system</code> y se califican los objetos con su dueño (<code>BOM_CATALOGO.</code>).</p>
 <div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">BOM_CATALOGO</span><span class="p">.</span><span class="n">CATEGORIAS</span><span class="w"> </span><span class="p">(</span>
 <span class="w">    </span><span class="n">ID</span><span class="w"> </span><span class="nb">NUMBER</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
@@ -4696,7 +4693,6 @@
 <p><strong>Producto del paso:</strong> tres productos con su categoría.</p>
 <p><strong>Error frecuente:</strong> <code>ORA-01031: insufficient privileges</code> al crear tablas del esquema ajeno. Conéctate como <code>system</code>: calificar <code>BOM_CATALOGO.</code> exige un privilegio que <code>BOM_CATALOGO</code> no tiene.</p>
 <h3 id="35-crear-la-funcion-de-negocio">3.5 Crear la función de negocio<a class="headerlink" href="#35-crear-la-funcion-de-negocio" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> calcular el valor de inventario de un producto en un solo lugar, para no repetir <code>precio * stock</code> en cada consulta. Parámetros solo de entrada (<code>IN</code>).</p>
 <div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">BOM_CATALOGO</span><span class="p">.</span><span class="n">FN_VALOR_INVENTARIO_PRODUCTO</span><span class="p">(</span>
 <span class="w">    </span><span class="n">p_precio</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="nb">NUMBER</span><span class="p">,</span>
@@ -4714,7 +4710,6 @@
 <p><strong>Producto del paso:</strong> <code>Teclado mecanico</code> con valor <code>4512.5</code>.</p>
 <p><strong>Error frecuente:</strong> <code>Warning: Function created with compilation errors.</code> Ejecuta <code>SHOW ERRORS</code> para ver la línea y el mensaje.</p>
 <h3 id="36-crear-el-procedimiento-de-registro">3.6 Crear el procedimiento de registro<a class="headerlink" href="#36-crear-el-procedimiento-de-registro" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p><strong>Necesidad:</strong> registrar un producto y devolver su identificador. Combina parámetros <code>IN</code> y <code>OUT</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">PROCEDURE</span><span class="w"> </span><span class="n">BOM_CATALOGO</span><span class="p">.</span><span class="n">SP_REGISTRAR_PRODUCTO</span><span class="p">(</span>
 <span class="w">    </span><span class="n">p_id_categoria</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="nb">NUMBER</span><span class="p">,</span>
@@ -4744,7 +4739,7 @@
 <p><strong>Producto del paso:</strong> el mensaje "Producto registrado" con un identificador nuevo.</p>
 <p><strong>Error frecuente:</strong> <code>ORA-02291: integrity constraint violated - parent key not found</code>. La categoría 1 no existe: usa el <code>ID</code> de una categoría real.</p>
 <h3 id="37-crear-el-procedimiento-de-descuento">3.7 Crear el procedimiento de descuento<a class="headerlink" href="#37-crear-el-procedimiento-de-descuento" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: replica.</strong> Lo escribes tú, con la guía; el docente acompaña. Combina el patrón anterior con <code>IN OUT</code>.</p>
+<p>Combina el patrón anterior con <code>IN OUT</code>.</p>
 <p><strong>Necesidad:</strong> ajustar un precio y devolverlo ajustado <strong>en el mismo parámetro</strong>.</p>
 <div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">PROCEDURE</span><span class="w"> </span><span class="n">BOM_CATALOGO</span><span class="p">.</span><span class="n">SP_APLICAR_DESCUENTO_PRODUCTO</span><span class="p">(</span>
 <span class="w">    </span><span class="n">p_precio</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="k">OUT</span><span class="w"> </span><span class="nb">NUMBER</span><span class="p">,</span>
@@ -4772,7 +4767,6 @@
 <li>Crea una función que devuelva cuántos productos tiene una categoría.</li>
 </ol>
 <h3 id="38-probar-la-regla-critica-y-conectar-con-ads-y-lp2">3.8 Probar la regla crítica y conectar con ADS y LP2<a class="headerlink" href="#38-probar-la-regla-critica-y-conectar-con-ads-y-lp2" title="Permanent link">&para;</a></h3>
-<p><strong>Modo: en vivo.</strong> El docente escribe y tú escribes a la par.</p>
 <p>La regla "el precio nunca es negativo" la protege la propia tabla, aunque alguien llame por otro camino:</p>
 <div class="highlight"><pre><span></span><code><span class="k">DECLARE</span>
 <span class="w">    </span><span class="n">v_id</span><span class="w"> </span><span class="nb">NUMBER</span><span class="p">;</span>
