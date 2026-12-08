@@ -86,8 +86,9 @@ flowchart TB
         VS --> M["VentaMapper"]
         VS --> VR["VentaRepository.save: cabecera + detalles"]
     end
-    PS --> DB1[("BOM_CATALOGO.PRODUCTOS")]
-    VR --> DB2[("BOM_VENTAS.VENTAS y DETALLE_VENTAS")]
+    DB[("Oracle FREEPDB1<br/>BOM_CATALOGO.PRODUCTOS<br/>BOM_VENTAS.VENTAS y DETALLE_VENTAS")]
+    PS -->|"actualiza stock"| DB
+    VR -->|"inserta cabecera y detalles"| DB
     PS -. "stock insuficiente: 409 y rollback" .-> H["GlobalExceptionHandler"]
 ```
 

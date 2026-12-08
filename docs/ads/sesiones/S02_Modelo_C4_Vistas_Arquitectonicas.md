@@ -233,11 +233,14 @@ flowchart TB
         CAT -.-> EXC
         VEN -.-> EXC
     end
-    CAT --> DB[("Oracle: BOM_CATALOGO")]
-    VEN --> DB2[("Oracle: BOM_VENTAS")]
+    DB[("Oracle FREEPDB1<br/>esquemas BOM_CATALOGO y BOM_VENTAS")]
+    CAT -->|"JDBC, usuario BOMERP_APP"| DB
+    VEN -->|"misma conexión"| DB
 ```
 
 `ventas` depende de `catalogo`, pero no al revés: un producto existe sin ventas; una venta no existe sin productos. Esa dirección es la que verifica `ModularityTests` en LP2.
+
+Los dos módulos comparten una sola base de datos y una sola conexión; cada uno es dueño de su propio esquema dentro de ella. No es una arquitectura de microservicios con una base por servicio: es un monolito modular, y el esquema por módulo solo separa la propiedad de las tablas.
 
 **Producto del paso:** la vista C3 con los módulos, su responsabilidad y la dirección de sus dependencias.
 

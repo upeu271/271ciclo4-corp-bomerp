@@ -80,12 +80,10 @@ Tiempo: 25 min.
 flowchart TB
     APP["Backend LP2"] -->|"usuario BOMERP_APP"| R1["ROL_BOMERP_APP: lee y escribe, sin borrar ventas"]
     BI["Herramienta de reportes"] -->|"usuario BOMERP_REPORTES"| R2["ROL_BOMERP_REPORTES: solo lectura"]
-    R1 --> C[("BOM_CATALOGO")]
-    R1 --> V[("BOM_VENTAS")]
-    R2 --> C
-    R2 --> V
-    DUENO["BOM_CATALOGO y BOM_VENTAS: dueños de sus tablas"] -.-> C
-    DUENO -.-> V
+    DB[("Oracle FREEPDB1<br/>esquemas BOM_CATALOGO y BOM_VENTAS")]
+    R1 --> DB
+    R2 --> DB
+    DUENO["BOM_CATALOGO y BOM_VENTAS: dueños de sus tablas"] -.-> DB
 ```
 
 Lectura del diagrama: cada actor se conecta con su propio usuario, y cada usuario recibe sus permisos a través de un rol que describe su función. Los dueños de las tablas no se usan para conectarse desde aplicaciones. Si mañana llega otra herramienta de reportes, se le crea un usuario y se le da el mismo rol.
