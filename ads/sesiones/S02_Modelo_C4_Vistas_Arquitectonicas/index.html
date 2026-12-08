@@ -4758,9 +4758,11 @@
         CAT -.-&gt; EXC
         VEN -.-&gt; EXC
     end
-    CAT --&gt; DB[("Oracle: BOM_CATALOGO")]
-    VEN --&gt; DB2[("Oracle: BOM_VENTAS")]</code></pre>
+    DB[("Oracle FREEPDB1&lt;br/&gt;esquemas BOM_CATALOGO y BOM_VENTAS")]
+    CAT --&gt;|"JDBC, usuario BOMERP_APP"| DB
+    VEN --&gt;|"misma conexión"| DB</code></pre>
 <p><code>ventas</code> depende de <code>catalogo</code>, pero no al revés: un producto existe sin ventas; una venta no existe sin productos. Esa dirección es la que verifica <code>ModularityTests</code> en LP2.</p>
+<p>Los dos módulos comparten una sola base de datos y una sola conexión; cada uno es dueño de su propio esquema dentro de ella. No es una arquitectura de microservicios con una base por servicio: es un monolito modular, y el esquema por módulo solo separa la propiedad de las tablas.</p>
 <p><strong>Producto del paso:</strong> la vista C3 con los módulos, su responsabilidad y la dirección de sus dependencias.</p>
 <p><strong>Error frecuente:</strong> dibujar una flecha de <code>catalogo</code> hacia <code>ventas</code>. Crea un ciclo entre módulos: ninguno se podría cambiar sin tocar el otro.</p>
 <h3 id="37-dibujar-la-vista-de-codigo-de-un-componente-c4">3.7 Dibujar la vista de código de un componente (C4)<a class="headerlink" href="#37-dibujar-la-vista-de-codigo-de-un-componente-c4" title="Permanent link">&para;</a></h3>

@@ -4585,8 +4585,9 @@
         VS --&gt; M["VentaMapper"]
         VS --&gt; VR["VentaRepository.save: cabecera + detalles"]
     end
-    PS --&gt; DB1[("BOM_CATALOGO.PRODUCTOS")]
-    VR --&gt; DB2[("BOM_VENTAS.VENTAS y DETALLE_VENTAS")]
+    DB[("Oracle FREEPDB1&lt;br/&gt;BOM_CATALOGO.PRODUCTOS&lt;br/&gt;BOM_VENTAS.VENTAS y DETALLE_VENTAS")]
+    PS --&gt;|"actualiza stock"| DB
+    VR --&gt;|"inserta cabecera y detalles"| DB
     PS -. "stock insuficiente: 409 y rollback" .-&gt; H["GlobalExceptionHandler"]</code></pre>
 <p>Lectura del diagrama: el módulo <code>ventas</code> no toca la tabla de productos; le pide al servicio de <code>catalogo</code> que descuente el stock de cada línea. Todo ocurre dentro de la transacción del método <code>registrar</code>: si una línea falla, la excepción atraviesa la transacción y Oracle deshace también lo ya descontado y la cabecera.</p>
 <h3 id="22-dto-compuesto-y-coleccion-de-detalles">2.2 DTO compuesto y colección de detalles<a class="headerlink" href="#22-dto-compuesto-y-coleccion-de-detalles" title="Permanent link">&para;</a></h3>
