@@ -5,7 +5,7 @@
 Esta sesión no enseña contenido nuevo: cierra la Unidad II de **Lenguaje de Programación II**. El sílabo (sesión 12) define dos actividades:
 
 1. Resolver la evaluación teórico-práctica de los temas de la Unidad II (sesiones S7-S11).
-2. Presentar y sustentar Frontend SPA empresarial seguro, conectado al backend, con navegación modular, CRUD de tablas independientes y dependientes, formularios transaccionales, consultas, reportes y control de acceso..
+2. Presentar y sustentar el producto de la unidad: **Frontend SPA empresarial seguro, conectado al backend, con navegación modular, CRUD de tablas independientes y dependientes, formularios transaccionales, consultas, reportes y control de acceso**.
 
 ## 2. Producto evaluado
 
@@ -21,7 +21,11 @@ El producto completo vive en [`lp2-producto.md`](../../proyecto-integrador/u2/lp
 
 | Sesión | Qué produjiste en tu proyecto | Dónde queda en el producto |
 |---|---|---|
-| {{S}} | {{AVANCE}} | {{SECCION}} |
+| S7 | SPA con layout, rutas con carga diferida, interceptor de traza y CRUD de la tabla independiente. | Estructura y CRUD independiente |
+| S8 | CRUD dependiente con lista desplegable, filtro resuelto por el backend y validación de la dependencia. | CRUD dependiente |
+| S9 | Formulario cabecera–detalle con líneas dinámicas, total en vivo, confirmación, consulta y reporte. | Operación transaccional y reportes |
+| S10 | Backend como servidor de recursos con Keycloak, permisos por rol y pruebas de seguridad. | Seguridad del backend |
+| S11 | Login con Authorization Code y PKCE, guards, interceptor con renovación y menú por permisos. | Control de acceso en la SPA |
 
 ## 3. Evaluación teórico-práctica (S7-S11)
 
@@ -31,13 +35,22 @@ El docente puede tomarla escrita, oral o mixta.
 
 | Sesión | Tema | Qué puede evaluar el docente |
 |---|---|---|
-| {{S}} | {{TEMA}} | {{QUE_EVALUA}} |
+| S7 | Creación y arquitectura de la SPA | Componentes independientes, rutas y carga diferida, servicios HTTP, interceptor y errores del backend. |
+| S8 | CRUD de tablas dependientes | `[ngValue]` frente a `[value]`, validación de dependencias en tres lugares, filtro en el backend. |
+| S9 | Formularios cabecera–detalle | `FormArray`, `toSignal` y `computed`, confirmación, `HttpParams` y fecha local. |
+| S10 | Seguridad backend | Hash de contraseñas, JWT, emisor y firma, orden de reglas, `401` frente a `403`, CSRF. |
+| S11 | Seguridad frontend | PKCE y `state`, almacenamiento del token, guards, interceptor y menú por permisos. |
 
-<!-- Cada pregunta se ancla en un ejercicio real del "3. Aplica". -->
-Preguntas de referencia:
+Preguntas de referencia (el docente puede formular equivalentes):
 
-1. {{PREGUNTA}}
-2. {{PREGUNTA}}
+1. En S7, ¿por qué la pantalla de categorías nunca llama a `HttpClient` directamente y qué hace `mensajeDeError` con un `409`?
+2. En S8, al editar un producto la lista desplegable mostraba la categoría correcta solo con `[ngValue]`. ¿Por qué?
+3. En S8, ¿qué pasó en la prueba de las dos pestañas y qué capa lo detectó?
+4. En S9, ¿por qué el total es un `computed` y qué envía el formulario al backend?
+5. En S10, un supervisor recibía `403` al anular. ¿Qué regla estaba mal ubicada?
+6. En S10, ¿cómo sabe el backend que un token lo emitió el realm `bomerp`?
+7. En S11, ¿qué es el `code_verifier` y por qué no viaja al iniciar el login?
+8. En S11, ¿qué hace el interceptor ante un `401` y qué hace la pantalla ante un `403`?
 
 ## 4. Sustentación
 
@@ -59,7 +72,11 @@ Preguntas de referencia:
 
 Criterios mínimos de aceptación:
 
-- {{CRITERIO}}
+- La SPA arranca desde cero siguiendo su `README.md` y consume el backend real, no datos simulados.
+- El CRUD independiente, el dependiente y la operación cabecera–detalle funcionan en vivo, cada uno con un caso de error mostrado en pantalla.
+- El inicio de sesión usa Authorization Code con PKCE y se demuestra la matriz de accesos de al menos dos roles.
+- Un `401` se renueva sin intervención y un `403` se muestra con un mensaje claro.
+- `ng build` y las pruebas del backend terminan en verde.
 - Cada integrante responde individualmente al menos una pregunta de la Tabla 2.
 
 ## 5. Rúbrica de evaluación

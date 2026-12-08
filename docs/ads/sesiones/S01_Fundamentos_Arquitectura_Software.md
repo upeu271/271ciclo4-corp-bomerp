@@ -41,17 +41,13 @@ Ficha arquitectónica inicial del sistema: dominio, stakeholders, atributos de c
 
 Un equipo decidió construir su sistema con microservicios porque estaban de moda. A las seis semanas gastaba más tiempo coordinando servicios que construyendo funciones, y nadie podía explicar qué problema resolvía esa decisión. Otro equipo anotó primero quién usaba el sistema y qué cualidades importaban, y recién después eligió.
 
-**Preguntas de análisis**
-
 **Activación de conocimientos previos**
 
-1. ¿Qué partes tendrá un sistema empresarial?
-2. ¿Qué decisiones debe tomar ADS antes de que LP2 implemente la API?
+En el ciclo 3, ¿por qué organizaste tu aplicación de la forma en que lo hiciste?
 
 **Comprensión**
 
-1. ¿Qué usuarios o áreas se ven afectados por el sistema?
-2. ¿Qué atributos de calidad serían críticos y por qué?
+¿Qué debió anotar el primer equipo antes de elegir microservicios?
 
 ### 1.7 Ubicación en el curso
 

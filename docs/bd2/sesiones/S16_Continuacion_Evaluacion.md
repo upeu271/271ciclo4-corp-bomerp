@@ -33,4 +33,6 @@ La misma de S15, en [`bd2-producto.md`](../../proyecto-integrador/u3/bd2-product
 
 ## 6. Cierre académico
 
-{{CIERRE_DEL_CURSO}}
+Con esta sesión termina **Base de Datos II**. Programaste la lógica del negocio en el motor, la optimizaste con mediciones, administraste usuarios, almacenamiento y auditoría, y dejaste la base preparada para crecer, recuperarse de un incidente y ser vigilada cada día.
+
+La misma base atendió durante todo el ciclo al backend de LP2 y respaldó las decisiones de ADS: una base empresarial no es un depósito de tablas, sino una pieza que se opera, se protege y se demuestra con evidencia.

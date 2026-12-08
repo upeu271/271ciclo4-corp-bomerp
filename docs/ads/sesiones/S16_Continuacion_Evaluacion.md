@@ -33,4 +33,6 @@ La misma de S15, en [`ads-producto.md`](../../proyecto-integrador/u3/ads-product
 
 ## 6. Cierre académico
 
-{{CIERRE_DEL_CURSO}}
+Con esta sesión termina **Análisis y Diseño de Sistemas de Información**. Partiste de una ficha con stakeholders y atributos de calidad, la convertiste en vistas, un modelo del dominio, diagramas, patrones e integraciones, y la cerraste con un dossier vigente, decisiones justificadas y una matriz que conecta cada requerimiento con la prueba que lo demuestra.
+
+El diseño acompañó, sesión a sesión, lo que BD2 y LP2 construyeron sobre el mismo sistema: esa coherencia entre lo que se decide, lo que se documenta y lo que se ejecuta es la competencia que este curso deja.

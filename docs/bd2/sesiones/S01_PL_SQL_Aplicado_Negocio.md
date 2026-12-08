@@ -41,17 +41,13 @@ Esquema `BOM_CATALOGO` en `Oracle` con las tablas `CATEGORIAS` y `PRODUCTOS`, da
 
 El backend de un equipo calcula el valor de inventario de cada producto. El reporte de otra área, hecho con SQL directo, lo calcula distinto. Nadie sabe cuál es el correcto, y una carga masiva dejó productos con precio negativo porque no pasó por el backend.
 
-**Preguntas de análisis**
-
 **Activación de conocimientos previos**
 
-1. ¿Qué diferencia hay entre calcular `precio * stock` en Java y hacerlo en una función de la base?
-2. ¿Qué puede saltarse la validación del backend?
+En BD1, ¿qué reglas pusiste en las tablas para que los datos no se contradigan?
 
 **Comprensión**
 
-1. ¿Qué regla pondrías en una restricción de la tabla y cuál en un procedimiento?
-2. ¿Por qué un parámetro `IN OUT` es distinto de tener un `IN` y un `OUT`?
+¿Dónde pondrías el cálculo del valor de inventario para que el backend y el reporte den lo mismo, y por qué?
 
 ### 1.7 Ubicación en el curso
 

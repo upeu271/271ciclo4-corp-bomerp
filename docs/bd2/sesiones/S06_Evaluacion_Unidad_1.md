@@ -5,7 +5,7 @@
 Esta sesión no enseña contenido nuevo: cierra la Unidad I de **Base de Datos II**. El sílabo (sesión 6) define dos actividades:
 
 1. Resolver la evaluación teórico-práctica de los temas de la Unidad I (sesiones S1-S5).
-2. Presentar y sustentar Motor transaccional Oracle optimizado..
+2. Presentar y sustentar el producto de la unidad: **Motor transaccional Oracle optimizado**.
 
 ## 2. Producto evaluado
 
@@ -21,7 +21,11 @@ El producto completo vive en [`bd2-producto.md`](../../proyecto-integrador/u1/bd
 
 | Sesión | Qué produjiste en tu proyecto | Dónde queda en el producto |
 |---|---|---|
-| {{S}} | {{AVANCE}} | {{SECCION}} |
+| S1 | Esquema `BOM_CATALOGO`, usuario `BOMERP_APP`, tablas con restricciones, función y procedimientos con `IN`, `OUT` e `IN OUT`. | Programación PL/SQL |
+| S2 | Trigger de regla con `:OLD` y `:NEW`, trigger de auditoría y cambio del usuario técnico registrado. | Reglas y auditoría |
+| S3 | `LOG_ERRORES` con transacción autónoma, excepciones predefinidas y personalizadas, lote tolerante a fallos. | Robustez |
+| S4 | Esquema `BOM_VENTAS` con volumen de prueba, estadísticas, planes estimados y reales, consulta reescrita. | Optimización de consultas |
+| S5 | Índices B-Tree, compuesto, basado en función y Bitmap justificados, con índices descartados. | Índices |
 
 ## 3. Evaluación teórico-práctica (S1-S5)
 
@@ -31,13 +35,21 @@ El docente puede tomarla escrita, oral o mixta.
 
 | Sesión | Tema | Qué puede evaluar el docente |
 |---|---|---|
-| {{S}} | {{TEMA}} | {{QUE_EVALUA}} |
+| S1 | PL/SQL aplicado al negocio | Esquema y dueño, mínimo privilegio, funciones, procedimientos y parámetros. |
+| S2 | Triggers DML y auditoría | `BEFORE` frente a `AFTER`, `:OLD` y `:NEW`, `RAISE_APPLICATION_ERROR` y auditoría sin clave foránea. |
+| S3 | Excepciones y robustez | Predefinidas, `PRAGMA EXCEPTION_INIT`, transacción autónoma y `WHEN OTHERS`. |
+| S4 | Optimización de consultas SQL | CBO, `EXPLAIN PLAN`, `E-Rows` frente a `A-Rows`, `DBMS_STATS` y buenas prácticas. |
+| S5 | Índices | B-Tree, compuesto, Bitmap, basado en función, selectividad y estrategia. |
 
-<!-- Cada pregunta se ancla en un ejercicio real del "3. Aplica". -->
-Preguntas de referencia:
+Preguntas de referencia (el docente puede formular equivalentes):
 
-1. {{PREGUNTA}}
-2. {{PREGUNTA}}
+1. En S1, ¿por qué `BOMERP_APP` no es dueño de ninguna tabla?
+2. En S2, ¿por qué el ajuste de precio rechazado no aparece en `PRODUCTO_AUDITORIA`?
+3. En S3, ¿qué pasaría con `LOG_ERRORES` si `SP_REGISTRAR_ERROR` no tuviera `PRAGMA AUTONOMOUS_TRANSACTION`?
+4. En S3, ¿por qué el lote `SP_AJUSTAR_PRECIOS_CATEGORIA` usa `WHEN OTHERS` sin `RAISE` y aun así no oculta errores?
+5. En S4, ¿por qué la consulta con `TO_CHAR(FECHA, 'YYYY-MM')` tuvo una estimación de filas tan lejana a la real?
+6. En S5, ¿por qué `ESTADO` va primero en `IX_VENTAS_ESTADO_FECHA`?
+7. En S5, ¿por qué no se creó un índice Bitmap sobre `VENTAS`?
 
 ## 4. Sustentación
 
@@ -59,7 +71,11 @@ Preguntas de referencia:
 
 Criterios mínimos de aceptación:
 
-- {{CRITERIO}}
+- Los scripts se ejecutan en orden sobre una base limpia, siguiendo el `README.md`.
+- La regla del trigger y una excepción personalizada se demuestran en vivo con un caso rechazado.
+- `LOG_ERRORES` muestra registros que sobrevivieron a una reversión.
+- Al menos una consulta se muestra con su plan antes y después de un índice.
+- Hay evidencia de un cambio hecho por el usuario técnico de la aplicación registrado en la auditoría.
 - Cada integrante responde individualmente al menos una pregunta de la Tabla 2.
 
 ## 5. Rúbrica de evaluación

@@ -33,4 +33,6 @@ La misma de S15, en [`lp2-producto.md`](../../proyecto-integrador/u3/lp2-product
 
 ## 6. Cierre académico
 
-{{CIERRE_DEL_CURSO}}
+Con esta sesión termina **Lenguaje de Programación II**. Construiste, por incrementos verificados, un backend REST con persistencia, operaciones de dominio y reportes; una SPA segura conectada a él; y un sistema optimizado, auditado, probado de punta a punta y listo para levantarse en producción.
+
+Lo que sigue es Aplicaciones Distribuidas, donde un sistema ya no vive en un solo proceso sino en servicios que se comunican por la red y por eventos. Las decisiones que tomaste aquí (módulos con límites verificados, contratos DTO, seguridad con Keycloak, eventos del dominio diseñados en ADS y un despliegue reproducible con contenedores) son exactamente las que ese curso da por sabidas.

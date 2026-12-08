@@ -43,17 +43,13 @@ Al concluir la clase, estarás en condiciones de:
 
 Un equipo escribió en una sola clase la consulta, las reglas y la respuesta del catálogo. Funciona, pero cada cambio rompe otra cosa, la base de datos queda expuesta tal cual al cliente y no hay forma de saber si la aplicación está sana. Otro equipo separó capas, devolvió DTO y publicó un contrato.
 
-**Preguntas de análisis**
-
 **Activación de conocimientos previos**
 
-1. ¿Qué diferencia hay entre una página web y una API?
-2. ¿Qué ocurre si el cliente recibe directamente las tablas de la base?
+En LP1 organizaste una aplicación en capas: ¿qué pasaba cuando una sola clase hacía todo?
 
 **Comprensión**
 
-1. ¿Qué capa recibe la petición y cuál consulta la base?
-2. ¿Por qué una prueba puede verificar los límites mejor que un documento?
+¿Qué hizo el segundo equipo para que un cambio no rompa otra cosa y el cliente no vea la base tal cual?
 
 ### 1.7 Ubicación en el curso
 
