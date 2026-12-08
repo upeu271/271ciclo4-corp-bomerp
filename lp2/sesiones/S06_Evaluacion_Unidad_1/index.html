@@ -3745,7 +3745,7 @@
 <p>Esta sesión no enseña contenido nuevo: cierra la Unidad I de <strong>Lenguaje de Programación II</strong>. El sílabo (sesión 6) define dos actividades:</p>
 <ol>
 <li>Resolver la evaluación teórico-práctica de los temas de la Unidad I (sesiones S1-S5).</li>
-<li>Presentar y sustentar Backend REST empresarial con ORM, CRUD, objetos relacionados, operación cabecera–detalle, consultas, reportes, CORS, logs y pruebas..</li>
+<li>Presentar y sustentar el producto de la unidad: <strong>Backend REST empresarial con ORM, CRUD, objetos relacionados, operación cabecera–detalle, consultas, reportes, CORS, logs y pruebas</strong>.</li>
 </ol>
 <h2 id="2-producto-evaluado">2. Producto evaluado<a class="headerlink" href="#2-producto-evaluado" title="Permanent link">&para;</a></h2>
 <p>Del sílabo, el producto de la Unidad I es:</p>
@@ -3765,9 +3765,29 @@
 </thead>
 <tbody>
 <tr>
-<td>{{S}}</td>
-<td>{{AVANCE}}</td>
-<td>{{SECCION}}</td>
+<td>S1</td>
+<td>Backend modular conectado a Oracle con <code>BOMERP_APP</code>, recurso de solo lectura, <code>404</code> uniforme, Swagger y <code>ModularityTests</code>.</td>
+<td>Arquitectura y contrato</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>CRUD completo de la entidad principal con DTO validado, mapper, <code>400</code> y <code>404</code>, <code>X-Trace-ID</code> y pruebas del controlador.</td>
+<td>Contrato REST y pruebas</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Entidad de clasificación con CRUD, asociación <code>@ManyToOne</code>, resumen sin ciclos, referencias validadas y <code>409</code>.</td>
+<td>Contrato REST y modelo</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Operación cabecera–detalle en un módulo propio, con cálculos, estados, stock y rollback demostrado.</td>
+<td>Operación del dominio</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Búsqueda con filtros y orden, reportes agregados, errores de parámetros y CORS.</td>
+<td>Consultas, reportes y CORS</td>
 </tr>
 </tbody>
 </table>
@@ -3784,17 +3804,42 @@
 </thead>
 <tbody>
 <tr>
-<td>{{S}}</td>
-<td>{{TEMA}}</td>
-<td>{{QUE_EVALUA}}</td>
+<td>S1</td>
+<td>Arquitectura backend REST profesional</td>
+<td>Módulos y capas, configuración por ambiente, <code>ddl-auto: validate</code>, usuario de mínimo privilegio, DTO y OpenAPI.</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>CRUD REST completo de una entidad principal</td>
+<td>DTO de entrada y salida, MapStruct, Bean Validation, manejador global, <code>X-Trace-ID</code> y <code>@WebMvcTest</code>.</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Objetos relacionados mediante REST y ORM</td>
+<td><code>@ManyToOne</code> y <code>LAZY</code>, problema N+1 y <code>@EntityGraph</code>, <code>400</code> frente a <code>404</code> frente a <code>409</code>.</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Operación cabecera–detalle</td>
+<td>DTO compuesto, cálculos en el servidor, estados, <code>@Transactional</code>, rollback e interfaz nombrada.</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Consultas, reportes y CORS</td>
+<td>Filtros opcionales, rango semiabierto, lista blanca de orden, proyecciones, agregaciones y CORS.</td>
 </tr>
 </tbody>
 </table>
-<!-- Cada pregunta se ancla en un ejercicio real del "3. Aplica". -->
-<p>Preguntas de referencia:</p>
+<p>Preguntas de referencia (el docente puede formular equivalentes):</p>
 <ol>
-<li>{{PREGUNTA}}</li>
-<li>{{PREGUNTA}}</li>
+<li>En S1 el backend se conecta con <code>BOMERP_APP</code> y no con <code>SYSTEM</code>. ¿Qué podría hacer el backend si se conectara como dueño de las tablas?</li>
+<li>En S2, <code>crearConNombreVacioResponde400SinLlegarAlServicio</code> verifica que el servicio nunca se llamó. ¿Qué anotación del controlador hace que eso se cumpla?</li>
+<li>En S3, ¿por qué <code>categoriaId</code> inexistente responde <code>400</code> y <code>/categorias/99/productos</code> responde <code>404</code>?</li>
+<li>En S3, ¿qué pasaba al listar productos antes de <code>@EntityGraph</code> y cómo lo comprobaste?</li>
+<li>En S4, una venta con una línea sin stock dejó el stock del producto 1 en 23. ¿Qué anotación lo garantiza y qué pasaría sin ella?</li>
+<li>En S4, ¿por qué <code>toDetalle</code> declara <code>@Mapping(target = "id", ignore = true)</code>?</li>
+<li>En S5, ¿por qué el filtro de fechas usa <code>fecha &lt; hasta + 1 día</code> y no <code>fecha &lt;= hasta</code>?</li>
+<li>En S5, ¿por qué <code>curl</code> no se ve afectado por CORS y el navegador sí?</li>
 </ol>
 <h2 id="4-sustentacion">4. Sustentación<a class="headerlink" href="#4-sustentacion" title="Permanent link">&para;</a></h2>
 <p><strong>Tabla 3. Distribución de tiempo por integrante</strong></p>
@@ -3853,7 +3898,11 @@
 </table>
 <p>Criterios mínimos de aceptación:</p>
 <ul>
-<li>{{CRITERIO}}</li>
+<li>El backend arranca desde cero siguiendo su <code>README.md</code> y se conecta con un usuario de mínimo privilegio.</li>
+<li>El CRUD, la relación y la operación cabecera–detalle muestran en vivo un caso de éxito y uno de error cada uno.</li>
+<li>Se demuestra en vivo un rollback de la operación cabecera–detalle.</li>
+<li>Una búsqueda con filtros combinados y un reporte agregado responden con datos reales.</li>
+<li><code>ModularityTests</code> y las pruebas del controlador se ejecutan en vivo y terminan en verde.</li>
 <li>Cada integrante responde individualmente al menos una pregunta de la Tabla 2.</li>
 </ul>
 <h2 id="5-rubrica-de-evaluacion">5. Rúbrica de evaluación<a class="headerlink" href="#5-rubrica-de-evaluacion" title="Permanent link">&para;</a></h2>

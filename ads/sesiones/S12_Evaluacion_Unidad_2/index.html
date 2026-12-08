@@ -3745,7 +3745,7 @@
 <p>Esta sesión no enseña contenido nuevo: cierra la Unidad II de <strong>Análisis y Diseño de Sistemas de Información</strong>. El sílabo (sesión 12) define dos actividades:</p>
 <ol>
 <li>Resolver la evaluación teórico-práctica de los temas de la Unidad II (sesiones S6-S11).</li>
-<li>Presentar y sustentar Catálogo UML con patrones de diseño e integración aplicados..</li>
+<li>Presentar y sustentar el producto de la unidad: <strong>Catálogo UML con patrones de diseño e integración aplicados</strong>.</li>
 </ol>
 <h2 id="2-producto-evaluado">2. Producto evaluado<a class="headerlink" href="#2-producto-evaluado" title="Permanent link">&para;</a></h2>
 <p>Del sílabo, el producto de la Unidad II es:</p>
@@ -3765,9 +3765,34 @@
 </thead>
 <tbody>
 <tr>
-<td>{{S}}</td>
-<td>{{AVANCE}}</td>
-<td>{{SECCION}}</td>
+<td>S6</td>
+<td>Glosario, reglas de negocio RN-01..RN-07, eventos, objetos de valor, agregados, módulos y casos de uso.</td>
+<td>Modelo del dominio</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>Diagrama de clases del dominio con relaciones, multiplicidades, herencia de comprobantes y modelo anémico frente a rico.</td>
+<td>Diagrama de clases</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>Transformación objeto-relacional: herencia JOINED, relación N:M y matriz de trazabilidad clase-tabla-API.</td>
+<td>Mapeo objeto-relacional</td>
+</tr>
+<tr>
+<td>S9</td>
+<td>Diagramas de secuencia (registrar y anular), actividades, estados e interacción del login.</td>
+<td>Diagramas dinámicos</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>Catálogo de patrones con evidencia, contrato request-response, madurez REST y agregado <code>Venta</code> (ADR-009).</td>
+<td>Patrones de diseño</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>Mapa de integraciones, catálogo de eventos, <em>Outbox</em>, capa anticorrupción, diseño de IA y ADR-010 a ADR-012.</td>
+<td>Patrones de integración</td>
 </tr>
 </tbody>
 </table>
@@ -3784,17 +3809,47 @@
 </thead>
 <tbody>
 <tr>
-<td>{{S}}</td>
-<td>{{TEMA}}</td>
-<td>{{QUE_EVALUA}}</td>
+<td>S6</td>
+<td>Descubrimiento y modelado del dominio</td>
+<td>Lenguaje ubicuo, reglas de negocio, eventos en pasado, entidad frente a objeto de valor, agregado e invariante.</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>Diseño de clases del dominio</td>
+<td>Asociación, agregación y composición, multiplicidades, herencia frente a atributo, modelo anémico.</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>Diseño de clases avanzado y transformación objeto-relacional</td>
+<td>Estrategias de herencia, tabla intermedia N:M, trazabilidad clase-tabla-endpoint.</td>
+</tr>
+<tr>
+<td>S9</td>
+<td>Diagramas dinámicos UML</td>
+<td>Mensajes síncronos, fragmentos <code>alt</code> y <code>loop</code>, estados con guardas, transiciones prohibidas.</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>Patrones de diseño y arquitectura empresarial</td>
+<td>Controller, Service Layer, Repository por agregado, DTO y Mapper, madurez REST, agregado rico.</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>Integración y sistemas empresariales</td>
+<td>Síncrono frente a asíncrono, publicación/suscripción, <em>Outbox</em>, idempotencia, ACL, IA con decisión humana.</td>
 </tr>
 </tbody>
 </table>
-<!-- Cada pregunta se ancla en un ejercicio real del "3. Aplica". -->
-<p>Preguntas de referencia:</p>
+<p>Preguntas de referencia (el docente puede formular equivalentes):</p>
 <ol>
-<li>{{PREGUNTA}}</li>
-<li>{{PREGUNTA}}</li>
+<li>En S6, ¿por qué <code>Dinero</code> es un objeto de valor y <code>Producto</code> es una entidad?</li>
+<li>En S6, ¿qué invariante protege el agregado <code>Venta</code> y por qué <code>DetalleVenta</code> no se guarda por separado?</li>
+<li>En S7, ¿por qué los comprobantes se modelaron con herencia y no con un atributo <code>tipo</code>?</li>
+<li>En S8, ¿qué tablas genera la estrategia JOINED para <code>Comprobante</code> y qué cuesta consultarlas?</li>
+<li>En S9, en la secuencia de registrar venta, ¿qué muestra el fragmento <code>alt</code> cuando no hay stock?</li>
+<li>En S9, ¿cómo se expresa en el diagrama de estados que una venta anulada no puede anularse otra vez?</li>
+<li>En S10, ¿por qué no existe <code>DetalleVentaRepository</code> y qué regla pasó a la entidad en el rediseño de <code>Venta</code>?</li>
+<li>En S11, ¿por qué el comprobante se envía de forma asíncrona y qué evita el <em>Outbox</em>?</li>
 </ol>
 <h2 id="4-sustentacion">4. Sustentación<a class="headerlink" href="#4-sustentacion" title="Permanent link">&para;</a></h2>
 <p><strong>Tabla 3. Distribución de tiempo por integrante</strong></p>
@@ -3853,7 +3908,11 @@
 </table>
 <p>Criterios mínimos de aceptación:</p>
 <ul>
-<li>{{CRITERIO}}</li>
+<li>El documento integra los artefactos de S6 a S11 en <code>ads-producto.md</code>, con numeración continua de figuras y tablas.</li>
+<li>Cada diagrama UML corresponde al dominio del equipo y es coherente con el código y la base de datos.</li>
+<li>Las reglas de negocio están trazadas a clases, tablas y endpoints.</li>
+<li>El catálogo de patrones cita clases reales y las integraciones tienen su modo y sus garantías justificados.</li>
+<li>Las decisiones de la unidad están registradas como ADR numeradas.</li>
 <li>Cada integrante responde individualmente al menos una pregunta de la Tabla 2.</li>
 </ul>
 <h2 id="5-rubrica-de-evaluacion">5. Rúbrica de evaluación<a class="headerlink" href="#5-rubrica-de-evaluacion" title="Permanent link">&para;</a></h2>

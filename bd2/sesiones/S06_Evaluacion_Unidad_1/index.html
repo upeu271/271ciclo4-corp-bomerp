@@ -3745,7 +3745,7 @@
 <p>Esta sesión no enseña contenido nuevo: cierra la Unidad I de <strong>Base de Datos II</strong>. El sílabo (sesión 6) define dos actividades:</p>
 <ol>
 <li>Resolver la evaluación teórico-práctica de los temas de la Unidad I (sesiones S1-S5).</li>
-<li>Presentar y sustentar Motor transaccional Oracle optimizado..</li>
+<li>Presentar y sustentar el producto de la unidad: <strong>Motor transaccional Oracle optimizado</strong>.</li>
 </ol>
 <h2 id="2-producto-evaluado">2. Producto evaluado<a class="headerlink" href="#2-producto-evaluado" title="Permanent link">&para;</a></h2>
 <p>Del sílabo, el producto de la Unidad I es:</p>
@@ -3765,9 +3765,29 @@
 </thead>
 <tbody>
 <tr>
-<td>{{S}}</td>
-<td>{{AVANCE}}</td>
-<td>{{SECCION}}</td>
+<td>S1</td>
+<td>Esquema <code>BOM_CATALOGO</code>, usuario <code>BOMERP_APP</code>, tablas con restricciones, función y procedimientos con <code>IN</code>, <code>OUT</code> e <code>IN OUT</code>.</td>
+<td>Programación PL/SQL</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Trigger de regla con <code>:OLD</code> y <code>:NEW</code>, trigger de auditoría y cambio del usuario técnico registrado.</td>
+<td>Reglas y auditoría</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><code>LOG_ERRORES</code> con transacción autónoma, excepciones predefinidas y personalizadas, lote tolerante a fallos.</td>
+<td>Robustez</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Esquema <code>BOM_VENTAS</code> con volumen de prueba, estadísticas, planes estimados y reales, consulta reescrita.</td>
+<td>Optimización de consultas</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Índices B-Tree, compuesto, basado en función y Bitmap justificados, con índices descartados.</td>
+<td>Índices</td>
 </tr>
 </tbody>
 </table>
@@ -3784,17 +3804,41 @@
 </thead>
 <tbody>
 <tr>
-<td>{{S}}</td>
-<td>{{TEMA}}</td>
-<td>{{QUE_EVALUA}}</td>
+<td>S1</td>
+<td>PL/SQL aplicado al negocio</td>
+<td>Esquema y dueño, mínimo privilegio, funciones, procedimientos y parámetros.</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Triggers DML y auditoría</td>
+<td><code>BEFORE</code> frente a <code>AFTER</code>, <code>:OLD</code> y <code>:NEW</code>, <code>RAISE_APPLICATION_ERROR</code> y auditoría sin clave foránea.</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Excepciones y robustez</td>
+<td>Predefinidas, <code>PRAGMA EXCEPTION_INIT</code>, transacción autónoma y <code>WHEN OTHERS</code>.</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Optimización de consultas SQL</td>
+<td>CBO, <code>EXPLAIN PLAN</code>, <code>E-Rows</code> frente a <code>A-Rows</code>, <code>DBMS_STATS</code> y buenas prácticas.</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Índices</td>
+<td>B-Tree, compuesto, Bitmap, basado en función, selectividad y estrategia.</td>
 </tr>
 </tbody>
 </table>
-<!-- Cada pregunta se ancla en un ejercicio real del "3. Aplica". -->
-<p>Preguntas de referencia:</p>
+<p>Preguntas de referencia (el docente puede formular equivalentes):</p>
 <ol>
-<li>{{PREGUNTA}}</li>
-<li>{{PREGUNTA}}</li>
+<li>En S1, ¿por qué <code>BOMERP_APP</code> no es dueño de ninguna tabla?</li>
+<li>En S2, ¿por qué el ajuste de precio rechazado no aparece en <code>PRODUCTO_AUDITORIA</code>?</li>
+<li>En S3, ¿qué pasaría con <code>LOG_ERRORES</code> si <code>SP_REGISTRAR_ERROR</code> no tuviera <code>PRAGMA AUTONOMOUS_TRANSACTION</code>?</li>
+<li>En S3, ¿por qué el lote <code>SP_AJUSTAR_PRECIOS_CATEGORIA</code> usa <code>WHEN OTHERS</code> sin <code>RAISE</code> y aun así no oculta errores?</li>
+<li>En S4, ¿por qué la consulta con <code>TO_CHAR(FECHA, 'YYYY-MM')</code> tuvo una estimación de filas tan lejana a la real?</li>
+<li>En S5, ¿por qué <code>ESTADO</code> va primero en <code>IX_VENTAS_ESTADO_FECHA</code>?</li>
+<li>En S5, ¿por qué no se creó un índice Bitmap sobre <code>VENTAS</code>?</li>
 </ol>
 <h2 id="4-sustentacion">4. Sustentación<a class="headerlink" href="#4-sustentacion" title="Permanent link">&para;</a></h2>
 <p><strong>Tabla 3. Distribución de tiempo por integrante</strong></p>
@@ -3853,7 +3897,11 @@
 </table>
 <p>Criterios mínimos de aceptación:</p>
 <ul>
-<li>{{CRITERIO}}</li>
+<li>Los scripts se ejecutan en orden sobre una base limpia, siguiendo el <code>README.md</code>.</li>
+<li>La regla del trigger y una excepción personalizada se demuestran en vivo con un caso rechazado.</li>
+<li><code>LOG_ERRORES</code> muestra registros que sobrevivieron a una reversión.</li>
+<li>Al menos una consulta se muestra con su plan antes y después de un índice.</li>
+<li>Hay evidencia de un cambio hecho por el usuario técnico de la aplicación registrado en la auditoría.</li>
 <li>Cada integrante responde individualmente al menos una pregunta de la Tabla 2.</li>
 </ul>
 <h2 id="5-rubrica-de-evaluacion">5. Rúbrica de evaluación<a class="headerlink" href="#5-rubrica-de-evaluacion" title="Permanent link">&para;</a></h2>

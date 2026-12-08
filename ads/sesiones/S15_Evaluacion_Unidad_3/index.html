@@ -3745,7 +3745,7 @@
 <p>Esta sesión no enseña contenido nuevo: cierra la Unidad III de <strong>Análisis y Diseño de Sistemas de Información</strong>. El sílabo (sesión 15) define dos actividades:</p>
 <ol>
 <li>Resolver la evaluación teórico-práctica de los temas de la Unidad III (sesiones S13-S14).</li>
-<li>Presentar y sustentar Diseño Técnico Profesional Documentado..</li>
+<li>Presentar y sustentar el producto de la unidad: <strong>Diseño Técnico Profesional Documentado</strong>.</li>
 </ol>
 <h2 id="2-producto-evaluado">2. Producto evaluado<a class="headerlink" href="#2-producto-evaluado" title="Permanent link">&para;</a></h2>
 <p>Del sílabo, el producto de la Unidad III es:</p>
@@ -3765,9 +3765,24 @@
 </thead>
 <tbody>
 <tr>
-<td>{{S}}</td>
-<td>{{AVANCE}}</td>
-<td>{{SECCION}}</td>
+<td>S1-S5</td>
+<td>Ficha arquitectónica, vistas C4, principios SOLID y comparación de estilos con ADR-001 a ADR-008.</td>
+<td>Arquitectura (Unidad I)</td>
+</tr>
+<tr>
+<td>S6-S12</td>
+<td>Modelo del dominio, clases, mapeo objeto-relacional, diagramas dinámicos, patrones e integración con ADR-009 a ADR-012.</td>
+<td>Catálogo UML con patrones (Unidad II)</td>
+</tr>
+<tr>
+<td>S13</td>
+<td>Dossier técnico consolidado, vistas de contenedores y despliegue vigentes, modelo contrastado con el código y registro de inconsistencias.</td>
+<td>Dossier técnico</td>
+</tr>
+<tr>
+<td>S14</td>
+<td>Plantilla de ADR, ADR-007, ADR-013 y ADR-014 formales, registro con estados, escenarios de calidad y matriz de trazabilidad.</td>
+<td>Decisiones y trazabilidad</td>
 </tr>
 </tbody>
 </table>
@@ -3784,17 +3799,26 @@
 </thead>
 <tbody>
 <tr>
-<td>{{S}}</td>
-<td>{{TEMA}}</td>
-<td>{{QUE_EVALUA}}</td>
+<td>S13</td>
+<td>Integración del diseño técnico</td>
+<td>Consolidación de vistas, contraste del modelo con el código, tipos de inconsistencia y su resolución.</td>
+</tr>
+<tr>
+<td>S14</td>
+<td>Decisiones arquitectónicas y trazabilidad</td>
+<td>Partes de una ADR, estados, escenarios de atributos de calidad, justificación con alternativas, matriz en dos direcciones.</td>
 </tr>
 </tbody>
 </table>
-<!-- Cada pregunta se ancla en un ejercicio real del "3. Aplica". -->
-<p>Preguntas de referencia:</p>
+<p>Preguntas de referencia (el docente puede formular equivalentes):</p>
 <ol>
-<li>{{PREGUNTA}}</li>
-<li>{{PREGUNTA}}</li>
+<li>En S13, ¿qué contenedores agregaste a la vista de S2 y de qué sesión de LP2 salieron?</li>
+<li>En S13, ¿por qué <code>Comprobante</code> quedó marcado como "diseñado, no construido" y no se borró del modelo?</li>
+<li>En S13, ¿qué diferencia encontraste entre el modelo de <code>Venta</code> y el código, y cómo la resolviste?</li>
+<li>En S14, ¿qué alternativas descarta ADR-013 y qué consecuencia negativa acepta?</li>
+<li>En S14, ¿por qué la auditoría de ventas no se resolvió con un trigger (ADR-014)?</li>
+<li>En S14, escribe el escenario de calidad de integridad con su medida y su evidencia.</li>
+<li>En S14, ¿qué cadena de la matriz quedó incompleta para RN-04 y qué prueba la cerraría?</li>
 </ol>
 <h2 id="4-sustentacion">4. Sustentación<a class="headerlink" href="#4-sustentacion" title="Permanent link">&para;</a></h2>
 <p><strong>Tabla 3. Distribución de tiempo por integrante</strong></p>
@@ -3853,7 +3877,11 @@
 </table>
 <p>Criterios mínimos de aceptación:</p>
 <ul>
-<li>{{CRITERIO}}</li>
+<li>El dossier integra todas las secciones del índice de S13, con versión, fecha y fuentes.</li>
+<li>Las vistas y el modelo coinciden con el sistema construido; las diferencias están registradas y resueltas.</li>
+<li>Las ADR formales tienen contexto, alternativas y consecuencias, y el registro muestra el estado real de cada decisión.</li>
+<li>Cada atributo de calidad tiene un escenario con medida comprobable y evidencia.</li>
+<li>La matriz traza al menos seis requerimientos hasta su evidencia.</li>
 <li>Cada integrante responde individualmente al menos una pregunta de la Tabla 2.</li>
 </ul>
 <h2 id="5-rubrica-de-evaluacion">5. Rúbrica de evaluación<a class="headerlink" href="#5-rubrica-de-evaluacion" title="Permanent link">&para;</a></h2>

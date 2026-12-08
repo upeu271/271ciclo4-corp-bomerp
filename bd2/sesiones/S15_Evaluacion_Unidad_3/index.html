@@ -3745,7 +3745,7 @@
 <p>Esta sesión no enseña contenido nuevo: cierra la Unidad III de <strong>Base de Datos II</strong>. El sílabo (sesión 15) define dos actividades:</p>
 <ol>
 <li>Resolver la evaluación teórico-práctica de los temas de la Unidad III (sesiones S13-S14).</li>
-<li>Presentar y sustentar Base de datos empresarial Oracle operativa, administrada, optimizada, auditada y resiliente..</li>
+<li>Presentar y sustentar el producto de la unidad: <strong>Base de datos empresarial Oracle operativa, administrada, optimizada, auditada y resiliente</strong>.</li>
 </ol>
 <h2 id="2-producto-evaluado">2. Producto evaluado<a class="headerlink" href="#2-producto-evaluado" title="Permanent link">&para;</a></h2>
 <p>Del sílabo, el producto de la Unidad III es:</p>
@@ -3765,9 +3765,24 @@
 </thead>
 <tbody>
 <tr>
-<td>{{S}}</td>
-<td>{{AVANCE}}</td>
-<td>{{SECCION}}</td>
+<td>S1-S6</td>
+<td>PL/SQL de negocio, triggers de auditoría, excepciones, planes de ejecución e índices medidos.</td>
+<td>Motor transaccional (Unidad I)</td>
+</tr>
+<tr>
+<td>S7-S12</td>
+<td>Instancia, usuarios y roles, almacenamiento con <code>ARCHIVELOG</code>, auditoría unificada, rendimiento y particionamiento.</td>
+<td>Base administrada y asegurada (Unidad II)</td>
+</tr>
+<tr>
+<td>S13</td>
+<td>RMAN L0 y L1, validación del respaldo, PITR verificado, Data Pump en directorio persistente y estrategia con RPO y RTO.</td>
+<td>Continuidad del negocio</td>
+</tr>
+<tr>
+<td>S14</td>
+<td>Sesiones, bloqueo diagnosticado y resuelto, objetos y espacio, métricas y el chequeo diario <code>16_monitoreo.sql</code>.</td>
+<td>Operación y monitoreo</td>
 </tr>
 </tbody>
 </table>
@@ -3784,17 +3799,26 @@
 </thead>
 <tbody>
 <tr>
-<td>{{S}}</td>
-<td>{{TEMA}}</td>
-<td>{{QUE_EVALUA}}</td>
+<td>S13</td>
+<td>Backup y Recovery con RMAN</td>
+<td>L0 frente a L1, <code>PLUS ARCHIVELOG</code>, <code>RESTORE</code> frente a <code>RECOVER</code>, <code>RESETLOGS</code>, Data Pump, RPO y RTO.</td>
+</tr>
+<tr>
+<td>S14</td>
+<td>Monitoreo y diagnóstico</td>
+<td>Vistas <code>V$</code> y <code>DBA_</code>, <code>BLOCKING_SESSION</code>, eventos de espera, <code>V$SYSMETRIC</code>, <code>V$SQL</code>, herramientas de monitoreo.</td>
 </tr>
 </tbody>
 </table>
-<!-- Cada pregunta se ancla en un ejercicio real del "3. Aplica". -->
-<p>Preguntas de referencia:</p>
+<p>Preguntas de referencia (el docente puede formular equivalentes):</p>
 <ol>
-<li>{{PREGUNTA}}</li>
-<li>{{PREGUNTA}}</li>
+<li>En S13, ¿por qué el respaldo L1 omitió algunos datafiles y qué respaldó?</li>
+<li>En S13, ¿qué hora elegiste en <code>SET UNTIL TIME</code> y qué consulta demostró que la venta de 199.90 sobrevivió y el <code>UPDATE</code> no?</li>
+<li>En S13, ¿por qué hiciste un nuevo L0 después de <code>RESETLOGS</code>?</li>
+<li>En S13, ¿por qué no se usó <code>DATA_PUMP_DIR</code> y cómo verificaste la importación?</li>
+<li>En S14, ¿cómo encontraste la sesión que bloqueaba la anulación de la SPA y por qué no se mata la que espera?</li>
+<li>En S14, ¿por qué hay sesiones <code>INACTIVE</code> de <code>BOMERP_APP</code> y cuándo serían un problema?</li>
+<li>En S14, ¿qué umbrales tiene tu chequeo diario y qué acción corresponde a cada uno?</li>
 </ol>
 <h2 id="4-sustentacion">4. Sustentación<a class="headerlink" href="#4-sustentacion" title="Permanent link">&para;</a></h2>
 <p><strong>Tabla 3. Distribución de tiempo por integrante</strong></p>
@@ -3853,7 +3877,11 @@
 </table>
 <p>Criterios mínimos de aceptación:</p>
 <ul>
-<li>{{CRITERIO}}</li>
+<li>Los scripts de S13 y S14 se ejecutan sobre la base y terminan sin errores.</li>
+<li>Se demuestra en vivo una recuperación o se presenta su evidencia completa con RPO y RTO medidos.</li>
+<li>Se provoca y diagnostica un bloqueo desde la aplicación durante la sustentación.</li>
+<li>El chequeo diario se ejecuta en vivo y sus resultados se interpretan.</li>
+<li>Todos los archivos de datos, respaldos y exportaciones están dentro del volumen persistente.</li>
 <li>Cada integrante responde individualmente al menos una pregunta de la Tabla 2.</li>
 </ul>
 <h2 id="5-rubrica-de-evaluacion">5. Rúbrica de evaluación<a class="headerlink" href="#5-rubrica-de-evaluacion" title="Permanent link">&para;</a></h2>

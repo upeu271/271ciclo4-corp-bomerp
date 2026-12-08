@@ -3745,7 +3745,7 @@
 <p>Esta sesión no enseña contenido nuevo: cierra la Unidad II de <strong>Lenguaje de Programación II</strong>. El sílabo (sesión 12) define dos actividades:</p>
 <ol>
 <li>Resolver la evaluación teórico-práctica de los temas de la Unidad II (sesiones S7-S11).</li>
-<li>Presentar y sustentar Frontend SPA empresarial seguro, conectado al backend, con navegación modular, CRUD de tablas independientes y dependientes, formularios transaccionales, consultas, reportes y control de acceso..</li>
+<li>Presentar y sustentar el producto de la unidad: <strong>Frontend SPA empresarial seguro, conectado al backend, con navegación modular, CRUD de tablas independientes y dependientes, formularios transaccionales, consultas, reportes y control de acceso</strong>.</li>
 </ol>
 <h2 id="2-producto-evaluado">2. Producto evaluado<a class="headerlink" href="#2-producto-evaluado" title="Permanent link">&para;</a></h2>
 <p>Del sílabo, el producto de la Unidad II es:</p>
@@ -3765,9 +3765,29 @@
 </thead>
 <tbody>
 <tr>
-<td>{{S}}</td>
-<td>{{AVANCE}}</td>
-<td>{{SECCION}}</td>
+<td>S7</td>
+<td>SPA con layout, rutas con carga diferida, interceptor de traza y CRUD de la tabla independiente.</td>
+<td>Estructura y CRUD independiente</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>CRUD dependiente con lista desplegable, filtro resuelto por el backend y validación de la dependencia.</td>
+<td>CRUD dependiente</td>
+</tr>
+<tr>
+<td>S9</td>
+<td>Formulario cabecera–detalle con líneas dinámicas, total en vivo, confirmación, consulta y reporte.</td>
+<td>Operación transaccional y reportes</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>Backend como servidor de recursos con Keycloak, permisos por rol y pruebas de seguridad.</td>
+<td>Seguridad del backend</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>Login con Authorization Code y PKCE, guards, interceptor con renovación y menú por permisos.</td>
+<td>Control de acceso en la SPA</td>
 </tr>
 </tbody>
 </table>
@@ -3784,17 +3804,42 @@
 </thead>
 <tbody>
 <tr>
-<td>{{S}}</td>
-<td>{{TEMA}}</td>
-<td>{{QUE_EVALUA}}</td>
+<td>S7</td>
+<td>Creación y arquitectura de la SPA</td>
+<td>Componentes independientes, rutas y carga diferida, servicios HTTP, interceptor y errores del backend.</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>CRUD de tablas dependientes</td>
+<td><code>[ngValue]</code> frente a <code>[value]</code>, validación de dependencias en tres lugares, filtro en el backend.</td>
+</tr>
+<tr>
+<td>S9</td>
+<td>Formularios cabecera–detalle</td>
+<td><code>FormArray</code>, <code>toSignal</code> y <code>computed</code>, confirmación, <code>HttpParams</code> y fecha local.</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>Seguridad backend</td>
+<td>Hash de contraseñas, JWT, emisor y firma, orden de reglas, <code>401</code> frente a <code>403</code>, CSRF.</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>Seguridad frontend</td>
+<td>PKCE y <code>state</code>, almacenamiento del token, guards, interceptor y menú por permisos.</td>
 </tr>
 </tbody>
 </table>
-<!-- Cada pregunta se ancla en un ejercicio real del "3. Aplica". -->
-<p>Preguntas de referencia:</p>
+<p>Preguntas de referencia (el docente puede formular equivalentes):</p>
 <ol>
-<li>{{PREGUNTA}}</li>
-<li>{{PREGUNTA}}</li>
+<li>En S7, ¿por qué la pantalla de categorías nunca llama a <code>HttpClient</code> directamente y qué hace <code>mensajeDeError</code> con un <code>409</code>?</li>
+<li>En S8, al editar un producto la lista desplegable mostraba la categoría correcta solo con <code>[ngValue]</code>. ¿Por qué?</li>
+<li>En S8, ¿qué pasó en la prueba de las dos pestañas y qué capa lo detectó?</li>
+<li>En S9, ¿por qué el total es un <code>computed</code> y qué envía el formulario al backend?</li>
+<li>En S10, un supervisor recibía <code>403</code> al anular. ¿Qué regla estaba mal ubicada?</li>
+<li>En S10, ¿cómo sabe el backend que un token lo emitió el realm <code>bomerp</code>?</li>
+<li>En S11, ¿qué es el <code>code_verifier</code> y por qué no viaja al iniciar el login?</li>
+<li>En S11, ¿qué hace el interceptor ante un <code>401</code> y qué hace la pantalla ante un <code>403</code>?</li>
 </ol>
 <h2 id="4-sustentacion">4. Sustentación<a class="headerlink" href="#4-sustentacion" title="Permanent link">&para;</a></h2>
 <p><strong>Tabla 3. Distribución de tiempo por integrante</strong></p>
@@ -3853,7 +3898,11 @@
 </table>
 <p>Criterios mínimos de aceptación:</p>
 <ul>
-<li>{{CRITERIO}}</li>
+<li>La SPA arranca desde cero siguiendo su <code>README.md</code> y consume el backend real, no datos simulados.</li>
+<li>El CRUD independiente, el dependiente y la operación cabecera–detalle funcionan en vivo, cada uno con un caso de error mostrado en pantalla.</li>
+<li>El inicio de sesión usa Authorization Code con PKCE y se demuestra la matriz de accesos de al menos dos roles.</li>
+<li>Un <code>401</code> se renueva sin intervención y un <code>403</code> se muestra con un mensaje claro.</li>
+<li><code>ng build</code> y las pruebas del backend terminan en verde.</li>
 <li>Cada integrante responde individualmente al menos una pregunta de la Tabla 2.</li>
 </ul>
 <h2 id="5-rubrica-de-evaluacion">5. Rúbrica de evaluación<a class="headerlink" href="#5-rubrica-de-evaluacion" title="Permanent link">&para;</a></h2>

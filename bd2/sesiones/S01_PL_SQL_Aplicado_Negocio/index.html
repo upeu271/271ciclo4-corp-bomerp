@@ -4488,17 +4488,10 @@
 <h3 id="16-motivacion-de-la-sesion">1.6 Motivación de la sesión<a class="headerlink" href="#16-motivacion-de-la-sesion" title="Permanent link">&para;</a></h3>
 <h4 id="161-caso-el-calculo-que-dependia-de-quien-llamaba">1.6.1 Caso: el cálculo que dependía de quién llamaba<a class="headerlink" href="#161-caso-el-calculo-que-dependia-de-quien-llamaba" title="Permanent link">&para;</a></h4>
 <p>El backend de un equipo calcula el valor de inventario de cada producto. El reporte de otra área, hecho con SQL directo, lo calcula distinto. Nadie sabe cuál es el correcto, y una carga masiva dejó productos con precio negativo porque no pasó por el backend.</p>
-<p><strong>Preguntas de análisis</strong></p>
 <p><strong>Activación de conocimientos previos</strong></p>
-<ol>
-<li>¿Qué diferencia hay entre calcular <code>precio * stock</code> en Java y hacerlo en una función de la base?</li>
-<li>¿Qué puede saltarse la validación del backend?</li>
-</ol>
+<p>En BD1, ¿qué reglas pusiste en las tablas para que los datos no se contradigan?</p>
 <p><strong>Comprensión</strong></p>
-<ol>
-<li>¿Qué regla pondrías en una restricción de la tabla y cuál en un procedimiento?</li>
-<li>¿Por qué un parámetro <code>IN OUT</code> es distinto de tener un <code>IN</code> y un <code>OUT</code>?</li>
-</ol>
+<p>¿Dónde pondrías el cálculo del valor de inventario para que el backend y el reporte den lo mismo, y por qué?</p>
 <h3 id="17-ubicacion-en-el-curso">1.7 Ubicación en el curso<a class="headerlink" href="#17-ubicacion-en-el-curso" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Unidad: U1 - Programación y optimización (Oracle XE).</li>
